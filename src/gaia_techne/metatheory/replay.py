@@ -1,9 +1,9 @@
 """Replay: the record as the measure, the runtime as one of its readings.
 
 The metatheoretical report "shows on the system's own record whether the
-community that can correct it is being widened or narrowed" (README, §2.6).
+community that can test it is being widened or narrowed" (README, §2.6).
 For that to hold, the record has to be enough: anyone with the file must be
-able to rebuild the ends, claims, corrections, verifications and allowances
+able to rebuild the ends, claims, trials, verifications and allowances
 from it, recompute the report, and check that no act in it broke an invariant,
 without trusting the runtime that wrote it.
 
@@ -13,7 +13,7 @@ Two checks, in this order:
 2. validity: the acts are re-performed in order through the same layers, so
    that every invariant the runtime enforced is enforced again on the record
    (`InvariantViolation`). A record whose hashes were recomputed after a
-   correction by the source was added still fails here.
+   trial by the source was added still fails here.
 
 Entries of other kinds are kept as notes and re-check nothing.
 """
@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Set
 
 from ..boundaries import GroundIsNotSubject, is_machine
-from ..canon.claims import Claim, CorrectionEvent, Procedure, ProcedureKind, Reach
+from ..canon.claims import Claim, Procedure, ProcedureKind, Reach, Trial, Variation
 from ..canon.judgment import Canon, OrganonRefused
 from ..ethos.ends import EndProposedByMachine, EndsRegistry
 from ..ethos.imperatives import NoAcknowledgedEnd
@@ -108,16 +108,17 @@ def replay(world: CommonWorld) -> Projection:
                     old.revised_by = claim.claim_id
                 claims.append(claim)
                 exposed[e.index] = claim
-            elif e.kind == "correction":
+            elif e.kind == "trial":
                 _same(e, p["by"])
                 claim = exposed.get(e.refers_to)
                 if claim is None:
-                    raise InvariantViolation(f"entry {e.index}: a correction that refers to no exposed claim")
-                event = CorrectionEvent(
+                    raise InvariantViolation(f"entry {e.index}: a trial that refers to no exposed claim")
+                event = Trial(
                     e.author, ProcedureKind[p["procedure"]], p["upheld"], Reach[p["community_reach"]], p.get("note", ""),
                     at=e.at, public=p.get("public", True),
+                    varied=frozenset(Variation[v] for v in p.get("varied", [])),
                 )
-                canon.correct(claim, event)
+                canon.trial(claim, event)
             elif e.kind == "verification":
                 _same(e, p["person"])
                 claim = exposed.get(e.refers_to)

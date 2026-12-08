@@ -22,7 +22,7 @@ Engineering consequences:
   formative power the system seems to have is borrowed from the people and the
   planet it depends on;
 - the ground is never a "subject": it cannot author ends, claims or
-  corrections (the boundary is checked in `gaia_techne.boundaries`). To treat
+  trials (the boundary is checked in `gaia_techne.boundaries`). To treat
   it as one would be hylozoism, or the paralogism that takes the unity of a
   function for the unity of a substance;
 - the ground is finite, as the resources of a planet are finite. People set

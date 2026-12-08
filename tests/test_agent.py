@@ -9,7 +9,7 @@ import pytest
 from gaia_techne import Runtime
 from gaia_techne.agent import Agent, Task, parse_plan
 from gaia_techne.agent.demo import run as scenario
-from gaia_techne.canon import CorrectionEvent, Procedure, ProcedureKind, Reach
+from gaia_techne.canon import Trial, Procedure, ProcedureKind, Reach
 from gaia_techne.cli import main as cli
 from gaia_techne.ethos import EndProposedByMachine, NoAcknowledgedEnd, Premise
 from gaia_techne.gaia import Archive, ArchiveOutsideRoot, recall
@@ -70,8 +70,8 @@ def test_agent_cannot_certify_its_answer():
     assert any("not usable yet" in q for q in run.open_questions)
     for name in ("scripted-model", "runtime", "model"):
         with pytest.raises(Exception):
-            rt.correct(run.answer, CorrectionEvent(name, ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    rt.correct(run.answer, CorrectionEvent("bruno", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE))
+            rt.trial(run.answer, Trial(name, ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(run.answer, Trial("bruno", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE))
     assert rt.canon.usable(run.answer)
 
 
@@ -107,10 +107,10 @@ def test_unreadable_plan_still_answers():
 def test_memory_recalls_only_what_the_record_allows():
     rt, agent = setup([plan(), "Nitrate at station 4 exceeded the limit", plan(), "Nitrate at station 4 is fine"])
     first = agent.pursue(task(goal="nitrate station 4"))
-    rt.correct(first.answer, CorrectionEvent("lab", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(first.answer, Trial("lab", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     found = recall(rt.world, "nitrate station")
     assert found and "holds for everyone" in found[0].source and "reach EVERYONE" in found[0].source
-    rt.correct(first.answer, CorrectionEvent("lab-2", ProcedureKind.REPETITION, False, Reach.EVERYONE))
+    rt.trial(first.answer, Trial("lab-2", ProcedureKind.REPETITION, False, Reach.EVERYONE))
     assert all(first.answer.content != p.text for p in recall(rt.world, "nitrate station"))
 
 

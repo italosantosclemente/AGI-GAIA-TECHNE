@@ -3,7 +3,7 @@
 Chapter II ("What may I hope?"). A common world that no one possesses and that
 each participant reconstructs by their own efforts. In engineering terms: an
 append-only, public, attributable record. Nobody, including the operator,
-can rewrite an entry unnoticed; corrections are new entries that point to old
+can rewrite an entry unnoticed; trials are new entries that point to old
 ones. Technology first creates a community of fate among those who work in it;
 the record lets that community see and contest the ends it serves, which is the
 only way it can be hoped to become a community of wills.

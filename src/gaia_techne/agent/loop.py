@@ -1,12 +1,14 @@
 """The agent: general as if, a Werk that pursues tasks of any domain under ends people set.
 
-The thesis asks what is to be done with "a system that already drives, writes,
-judges and fights in the public world without being a 'subject'", and answers
-that it falls under the criterion of correction: the processes by which it forms
-and revises the ends it pursues must be public and available to "any of us",
-and its results must remain subject to human verification wherever they cannot
-yet be tested (thesis, 10.4; Final Conclusion). This module builds such a system
-in the only form the architecture allows.
+The thesis admits artificial general intelligence only as a transcendental
+hypothesis, allowed for defense and never as a ground (KrV A:777/B:805;
+thesis, 10.6), and measures the claims of any intelligence, artificial or not,
+by the metatheory: the invariance they reach and their return from pure
+signification to a presentation that others can follow (thesis, 10.5). The
+processes by which such a system forms and revises the ends it pursues must
+therefore be public, and its results remain subject to human verification
+wherever they cannot yet be tested. This module builds such a system in the
+only form the architecture allows.
 
 Its generality is a generality of tasks, not of a subject. The same loop takes
 a task from any domain, plans it, uses tools, recalls the common world and
@@ -24,7 +26,7 @@ keeps it a Werk is that every one of its acts passes through the layers:
   before they run;
 - where the plan needs an end that the task does not cover, the agent records a
   derived end and leaves that branch to people: it waits;
-- the answer is a claim like every other. The agent never corrects, certifies or
+- the answer is a claim like every other. The agent never tests, certifies or
   verifies it, and it reports what a person still has to judge before using it.
 
 The motto holds: Werk, never Wille. Calling the loop "general as if" names a
@@ -239,7 +241,7 @@ class Agent:
         if run.answer is not None:
             run.open_questions += self.runtime.canon.open_questions(run.answer)
             if not self.runtime.canon.usable(run.answer):
-                run.open_questions.append("not usable yet: it needs correction by others or verification by a person")
+                run.open_questions.append("not usable yet: it needs trial by others or verification by a person")
         if run.waiting:
             run.open_questions.append("derived ends wait for acknowledgment: " + ", ".join(w.split(":")[0] for w in run.waiting))
         return run

@@ -8,7 +8,7 @@ that more than one layer has to check, so that no layer depends on a later one
 in order to respect them:
 
 - the ground is not a subject: the planet, the network and the archive cannot
-  state ends, raise claims or correct them;
+  state ends, raise claims or test them;
 - the system is not one of those who set ends, acknowledge them or certify
   claims: names that denote the system itself are recognized wherever a
   person is required.
@@ -33,7 +33,7 @@ MACHINE_AUTHORS = frozenset({"runtime", "gaia-techne", "model", "system"})
 
 
 class GroundIsNotSubject(ValueError):
-    """Raised when the ground is treated as an author of ends, claims or corrections."""
+    """Raised when the ground is treated as an author of ends, claims or trials."""
 
 
 def _norm(name: str) -> str:
@@ -44,7 +44,7 @@ def refuse_ground_as_subject(author: str) -> None:
     if _norm(author) in GROUND_NAMES:
         raise GroundIsNotSubject(
             f"{author!r} is the ground of the common world, not a subject within it: "
-            "it cannot state ends, raise claims or correct them."
+            "it cannot state ends, raise claims or test them."
         )
 
 

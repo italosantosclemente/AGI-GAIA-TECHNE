@@ -1,6 +1,6 @@
 """The syntax of a run, as an enforced order.
 
-    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Correction -> Ledger
+    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
 
 Cassirer's critical idealism hopes "to come to a sort of grammar and syntax of
 the human mind" (Cassirer, 1979a, p. 90). The word is borrowed here in a
@@ -9,8 +9,8 @@ ground to its record.
 
 The first eight steps are one call of `Runtime.process` and must occur in
 this order, each once. The last two belong to the life of the claim after it
-has been exposed: corrections come later, from others, any number of times,
-and the ledger can be read at any moment. A correction of a claim that was
+has been exposed: trials come later, from others, any number of times,
+and the ledger can be read at any moment. A trial of a claim that was
 never exposed is a syntax violation, because no one could have measured what
 was never offered to them.
 
@@ -36,7 +36,7 @@ class Step(Enum):
     HORIZON = "the guards of the three ideas"
     DESCENT = "the perception in which the claim can be tested"
     EXPOSURE = "entry in the common world"
-    CORRECTION = "measurement by others through public procedures"
+    TRIAL = "measurement by others through public procedures"
     LEDGER = "the record and its metatheoretical report"
 
 

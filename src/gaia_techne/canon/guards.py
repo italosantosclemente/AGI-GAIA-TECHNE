@@ -22,7 +22,7 @@ entity preceding all experience (ECW 8:191-193).
 
 The illusion is "a natural and unavoidable dialectic of pure reason" (KrV
 A:298/B:354) and does not cease once uncovered (KrV A:297-298/B:353-354).
-Hence the guards run on every admitted claim, and no correction clears their
+Hence the guards run on every admitted claim, and no trial clears their
 flags. Speaking of the system is allowed only as symbolic anthropomorphism,
 which attributes properties to a relation to the world, not to a being in
 itself (AA 4:357); the soul guard flags the second kind of sentence. The

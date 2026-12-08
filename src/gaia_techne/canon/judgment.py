@@ -5,7 +5,7 @@ from logic as an organon, which would produce them (KrV A:61/B:85). The
 runtime is a canon in preparation:
 
 - it never marks its own claim as holding for everyone;
-- a claim moves from perception to experience only by corrections made by
+- a claim moves from perception to experience only by trials made by
   others, through public procedures;
 - every claim of signification must name a perception in which it can be
   tested (descent), because our understanding is discursive and cannot
@@ -30,7 +30,7 @@ from typing import Iterable, List
 from ..boundaries import is_machine, refuse_ground_as_subject, require_author
 from ..koinos.prism import Direction, SymbolicFunction
 from . import guards
-from .claims import Claim, CorrectionEvent, Reach, Stage
+from .claims import Claim, Trial, Reach, Stage
 
 
 class OrganonRefused(PermissionError):
@@ -62,12 +62,12 @@ class Canon:
     def descent(self, claim: Claim) -> Claim:
         """Descent: a claim about an object names how it can be tested and where."""
         if not claim.determines_object:
-            # Shared, not corrected: no procedure of correction is required.
+            # Shared, not tested: no procedure of trial is required.
             return claim
         if not claim.procedures:
             claim.flags.append("untestable: no public procedure yet; requires human verification before use")
-        elif not claim.correctable:
-            claim.flags.append("restricted: correction reserved to those who own the means")
+        elif not claim.presentable:
+            claim.flags.append("restricted: trial reserved to those who own the means")
         if claim.direction is Direction.AWAY_FROM_LIFE and not claim.returns_to_perception:
             claim.flags.append("no descent: names no perception in which it can be tested")
         return claim
@@ -105,12 +105,12 @@ class Canon:
                 "that would be logic as an organon."
             )
 
-    def correct(self, claim: Claim, event: CorrectionEvent) -> Claim:
+    def trial(self, claim: Claim, event: Trial) -> Claim:
         self._not_the_source(event.by, claim, "certify")
-        claim.corrections.append(event)
+        claim.trials.append(event)
         if not claim.counts(event):
             claim.flags.append(
-                f"restricted correction: {event.by} measured the claim by a procedure not open to anyone; "
+                f"restricted trial: {event.by} measured the claim by a procedure not open to anyone; "
                 "it widens nothing and refutes nothing"
             )
         claim.stage = self._stage(claim)
@@ -141,7 +141,7 @@ class Canon:
             return Stage.SHARED if claim.reach.widens(Reach.SELF) else Stage.PERCEPTION
         if claim.refuted:
             return Stage.PERCEPTION
-        if claim.reach.widens(Reach.SELF) and claim.correctable:
+        if claim.reach.widens(Reach.SELF) and claim.presentable:
             return Stage.EXPERIENCE
         return Stage.PERCEPTION
 

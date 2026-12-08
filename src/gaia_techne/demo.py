@@ -2,7 +2,7 @@
 
 People of a river basin state an end, set how much energy the runs under it
 may draw, and bring a task. A model produces a claim; the canon admits it as a
-judgment of perception; others correct it; the system proposes a derived end
+judgment of perception; others test it; the system proposes a derived end
 that waits for people; and the record is verified and read.
 
 Run it with `python -m gaia_techne demo` or `python examples/walkthrough.py`.
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
-from .canon import CorrectionEvent, Procedure, ProcedureKind, Reach
+from .canon import Procedure, ProcedureKind, Reach, Trial, Variation
 from .ethos import Premise
 from .koinos import Direction, GroundDependency, GroundKind, SymbolicFunction
 from .pipeline import Runtime, Werk
@@ -61,10 +61,10 @@ def run(ledger: Optional[str] = None, out: Callable[..., None] = print) -> Runti
     out("claim:", claim.content)
     out("stage:", claim.stage.value, "| reach:", claim.reach.name, "| flags:", claim.flags)
 
-    # III. Correction: someone else repeats the procedure.
-    rt.correct(claim, CorrectionEvent("school lab", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE))
-    rt.correct(claim, CorrectionEvent("university lab", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    out("after correction:", claim.stage.value, "| reach:", claim.reach.name)
+    # III. Trial: someone else repeats the procedure.
+    rt.trial(claim, Trial("school lab", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE, varied=frozenset({Variation.PLACE})))
+    rt.trial(claim, Trial("university lab", ProcedureKind.REPETITION, True, Reach.EVERYONE, varied=frozenset({Variation.PLACE, Variation.OBSERVER})))
+    out("after trial:", claim.stage.value, "| reach:", claim.reach.name, "| invariance:", sorted(v.name for v in claim.invariance))
 
     # The system may propose a derived end; it stays unusable until a person acknowledges it.
     rt.propose_derived_end("basin-water", "basin-water.schools", "Sample first the stations near schools")

@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from ..canon import CorrectionEvent, Procedure, ProcedureKind, Reach
+from ..canon import Trial, Procedure, ProcedureKind, Reach
 from ..gaia.archive import Archive
 from ..koinos import Direction, GroundKind, SymbolicFunction
 from ..models import ScriptedAdapter
@@ -62,9 +62,9 @@ def run(ledger: Optional[str] = None, out: Callable[..., None] = print):
     out(result.summary())
 
     # Others measure the answer; the agent cannot.
-    rt.correct(result.answer, CorrectionEvent("Daniel", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE,
+    rt.trial(result.answer, Trial("Daniel", ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE,
                                               note="counted the log at the end of the year"))
-    out(f"after correction by Daniel: {result.answer.stage.value}, reach {result.answer.reach.name}, "
+    out(f"after trial by Daniel: {result.answer.stage.value}, reach {result.answer.reach.name}, "
         f"usable: {rt.canon.usable(result.answer)}")
     out(f"record intact: {rt.world.verify()} ({len(rt.world)} entries); allowance left: {rt.budget.remaining(rt.footprint)}")
     if ledger:

@@ -6,6 +6,7 @@
     python -m gaia_techne spec                   print the chain question -> condition -> invariant -> code -> test
     python -m gaia_techne syntax                 print the syntax of a run
     python -m gaia_techne agent [GOAL] [options]  pursue a task under an end you state and acknowledge
+    python -m gaia_techne kernel PATH            read the whole record as one wave: the transcendental hypothesis of an AGI
 
 Exit status: 0 when the record verifies and no invariant is broken, 1 when the
 record was changed after it was written, 2 when it verifies but an act in it
@@ -79,6 +80,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     demo.add_argument("--ledger", help="write the public record to this JSON Lines file")
     sub.add_parser("verify", help="verify a record and replay it against the invariants").add_argument("path")
     sub.add_parser("report", help="recompute the metatheoretical report from a record").add_argument("path")
+    sub.add_parser("kernel", help="read the whole record as one wave (transcendental hypothesis of an AGI)").add_argument("path")
     sub.add_parser("spec", help="print the chain from questions to tests")
     sub.add_parser("syntax", help="print the syntax of a run")
     ag = sub.add_parser("agent", help="pursue a task under an end you state and acknowledge (without GOAL: the offline scenario)")
@@ -118,8 +120,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "verify":
         print(
             f"record verifies: {len(world)} entries, head {world.head[:16]}...; replay re-checked "
-            f"{len(projection.ends.all())} ends, {len(projection.claims)} claims and their corrections: no invariant broken"
+            f"{len(projection.ends.all())} ends, {len(projection.claims)} claims and their trials: no invariant broken"
         )
+        return 0
+    if args.command == "kernel":
+        from .kernel import integrate
+
+        print(integrate(projection.claims).summary())
         return 0
     r = report(projection.claims)
     print(r)

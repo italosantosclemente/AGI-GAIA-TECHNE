@@ -1,11 +1,11 @@
 """The runtime: one run passes through the syntax, step by step.
 
-    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Correction -> Ledger
+    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
 
 It keeps the base of the v10 AGT syntax (Werk -> Trace -> Profile ->
 Regression -> Horizon -> Descent -> Judgment -> Ledger) and changes its
 centre: the unit is no longer a judgment issued by the runtime, but a claim
-offered to others for correction.
+offered to others for trial.
 
 - Ground: the geomorphic conditions the run depends on, who maintains them,
   and whether the run stays within the allowances people set (koinos.ground).
@@ -16,11 +16,11 @@ offered to others for correction.
 - Horizon: the guards of the three ideas (canon.guards).
 - Descent: the perception in which the claim can be tested (canon).
 - Exposure: the claim is recorded in the common world (koinos.common_world).
-- Correction: others measure it by public procedures (canon.judgment).
+- Trial: others measure it by public procedures (canon.judgment).
 - Ledger: the record and its metatheoretical report (metatheory).
 
 `Runtime.process` enters the first eight steps through a `RunTrace`, which
-refuses any other order, and records the steps with the claim. Corrections
+refuses any other order, and records the steps with the claim. Trials
 and verifications refer to the entry that exposed the claim.
 
 The runtime is, by design, a practical automaton in Sellars's sense: purposes
@@ -41,7 +41,7 @@ from typing import Any, Iterable, List, Optional
 from ._version import __version__
 from .adapters import as_adapter, declared_ground
 from .boundaries import is_machine, refuse_ground_as_subject, require_author
-from .canon.claims import Claim, CorrectionEvent, Procedure
+from .canon.claims import Claim, Trial, Procedure
 from .canon.judgment import Canon
 from .ethos.ends import AllowanceSetByMachine, End, EndsRegistry
 from .ethos.imperatives import NoAcknowledgedEnd
@@ -245,13 +245,13 @@ class Runtime:
             )
         return claim.exposed_at
 
-    def correct(self, claim: Claim, event: CorrectionEvent) -> Claim:
-        """Correction: only others can widen a claim's reach, and only once it has been exposed."""
-        at = self._exposed(claim, "CORRECTION")
-        self.canon.correct(claim, event)
+    def trial(self, claim: Claim, event: Trial) -> Claim:
+        """Trial: only others can widen a claim's reach, and only once it has been exposed."""
+        at = self._exposed(claim, "TRIAL")
+        self.canon.trial(claim, event)
         self.world.record(
             author=event.by,
-            kind="correction",
+            kind="trial",
             payload={
                 "claim_id": claim.claim_id,
                 "by": event.by,
@@ -260,6 +260,7 @@ class Runtime:
                 "community_reach": event.community_reach.name,
                 "note": event.note,
                 "public": event.public,
+                "varied": sorted(v.name for v in event.varied),
             },
             refers_to=at,
         )

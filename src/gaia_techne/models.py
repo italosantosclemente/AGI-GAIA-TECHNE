@@ -18,7 +18,7 @@ becomes a condition of every run (README §2.4). What the text counts as is
 decided by the canon and by others, never by the adapter.
 
 The system prompt asks the model for claims, not for verdicts. It does not make
-the model honest; the canon, the guards and the corrections of others are what
+the model honest; the canon, the guards and the trials of others are what
 measure what it says.
 """
 

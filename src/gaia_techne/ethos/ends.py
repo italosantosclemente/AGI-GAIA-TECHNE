@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Protocol
 
-from ..boundaries import is_machine, refuse_ground_as_subject, require_author
+from ..boundaries import is_machine, require_author
 
 
 def _now() -> str:
@@ -80,13 +80,6 @@ class EndProposedByMachine(ValueError):
     """Raised when the runtime itself tries to set, acknowledge or revise an end."""
 
 
-class AllowanceSetByMachine(EndProposedByMachine):
-    """Raised when the runtime tries to set or widen the allowance of the ground it draws on.
-
-    How much of a planet a task may draw is decided under ends, by people.
-    """
-
-
 class EndsRegistry:
     """Public register of ends. The runtime reads it; only people write to it.
 
@@ -104,7 +97,6 @@ class EndsRegistry:
 
     def _person(self, who: str, act: str) -> None:
         require_author(who)
-        refuse_ground_as_subject(who)
         if is_machine(who, self.machine_authors):
             raise EndProposedByMachine(
                 f"The runtime is technically practical only: it cannot {act} "
@@ -152,7 +144,6 @@ class EndsRegistry:
         to its parent, and stays unusable until a person acknowledges it.
         """
         require_author(derived_by)
-        refuse_ground_as_subject(derived_by)
         parent = self.get(parent_id)
         if not parent.is_acknowledged:
             raise ValueError(f"cannot derive from {parent_id!r}: it has not been acknowledged")

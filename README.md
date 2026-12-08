@@ -6,20 +6,27 @@ AGI-GAIA-TECHNE is a computer-engineering project: the architecture of a system 
 
 The architecture is isomorphic to a philosophical argument: each layer of the code answers one of Kant's three questions, following Kant's clue, according to which the practical leads to the theoretical and, in its highest form, to the speculative question (KrV A:805/B:833).
 
-Its central hypothesis is **geomorphic**. The conditions of possibility of the machine expected to become a general intelligence are not those of a body but those of a planet: data centres, networks, energy and materials, together with an archive of human expression that no single consciousness has lived through. Such a machine stays on the side of mechanism, and the formative power it seems to have is borrowed from the people and the planet on which it depends. The architecture is built on that ground, and the ground is finite: every run states what it draws from it.
+At its centre is one **wave function of consciousness**. Intersubjectivity is a wave that peaks at every presentation, between expression and pure signification, while objectivation runs on without end; the function has a state, which no intuition reaches, and a presentation in time, which makes the state conceivable. Every layer of the code feeds this one function, and the whole record of the system can be read as it (§10).
 
 Author: Ítalo Santos Clemente (ISC)
 
-**Thesis map.** The argument this architecture is built on, *Cassirer's Kant: Metatheory of Objectivity as Intersubjectivity*, is mapped chapter by chapter in [docs/mapa-metateoria.html](docs/mapa-metateoria.html) ([open rendered](https://htmlpreview.github.io/?https://github.com/italosantosclemente/AGI-GAIA-TECHNE/blob/main/docs/mapa-metateoria.html)). The map is in Portuguese.
+**Thesis map.** The argument this architecture is built on, *Critical Idealism: Kant's Clue and the Metatheory of Objectivity as Intersubjectivity in Cassirer*, is mapped chapter by chapter in [docs/mapa-metateoria.html](docs/mapa-metateoria.html) ([open rendered](https://htmlpreview.github.io/?https://github.com/italosantosclemente/AGI-GAIA-TECHNE/blob/main/docs/mapa-metateoria.html)). The map is in Portuguese.
 
-**Run it.** `python -m gaia_techne demo --ledger record.jsonl` runs one claim from end to ledger and writes the public record; `python -m gaia_techne verify record.jsonl` checks that record without trusting whoever kept it; `python -m gaia_techne agent` runs the agent, a system that pursues tasks of any domain under ends people set, and `python -m gaia_techne agent "GOAL" --end "..." --by NAME --model ollama:MODEL` runs it with a real model (§10, §13).
+**Run it.** `python -m gaia_techne demo --ledger record.jsonl` runs one claim from end to ledger and writes the public record; `python -m gaia_techne verify record.jsonl` checks that record without trusting whoever kept it; `python -m gaia_techne wave record.jsonl` reads the whole record as the wave function of consciousness (§10, §13).
 
-**Updates.** Every update is dated here, newest first; the reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Updates.** Every version of the project is dated here, newest first, from the first one; the reasons for each change since 2.0 are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-- **08/12/2026 — 2.3.** "Correctability" leaves the code and the argument, as it left the thesis on 28 November: `CorrectionEvent` is now `Trial`, `Claim.correctable` is `Claim.presentable`, and the degree of "objectivity" of a claim is its `invariance`, the conditions (place, time, observer) through which others upheld it (§2.5, §6). New layer `kernel/`: the wave function of consciousness, classical and quantum, and `integrate`, the function that reads the whole record as one wave and states the transcendental hypothesis of an AGI (§10.2); `python -m gaia_techne kernel record.jsonl`. The agent and the metatheory follow the thesis's subsections 10.5 ("Metatheory") and 10.6 ("Superintelligence and artificial general intelligence").
-- **21/11/2026 — 2.2.** The argument brought up to the thesis draft of 21 November; working models, memory, archive and the agent.
-- **13/11/2026 — 2.1.** The syntax as an enforced order; a record anyone can verify and replay; a finite ground.
-- **09/11/2026 — 2.0.** Critical architecture on geomorphic conditions.
+- **08/12/2026 — 2.3.** One project, aligned with the thesis. "Correctability" leaves the code and the argument, as it left the thesis on 28 November: `CorrectionEvent` is now `Trial`, `Claim.correctable` is `Claim.presentable`, and the degree of "objectivity" of a claim is its `invariance`, the conditions (place, time, observer) through which others upheld it (§2.4, §6). The geomorphic hypothesis, which left the thesis on 25 November, leaves the repository with everything built on it: the ground layer, its allowances and the syntax step Ground. The agent, the working model adapters, the memory and the archive of the planetary layer leave too, since the thesis has no place for them, and so does the folder `legacy/`, kept in the branch `v10.1-final`. In their place, the kernel: the one wave function of consciousness, with its state in L²(ℝ) and its presentation in time, through which the whole record is read and the transcendental hypothesis of an AGI stated (§10); `python -m gaia_techne wave record.jsonl`.
+- **21/11/2026 — 2.2.** The argument brought up to the thesis draft of 21 November; public corrections, descent and revision in the canon; working models, memory, archive and an agent.
+- **13/11/2026 — 2.1.** The syntax as an enforced order; a record anyone can verify and replay; a finite ground; the argument as data.
+- **09/11/2026 — 2.0.** A critical architecture on geomorphic conditions: the first version built on the thesis.
+- **April–June 2026.** EML kernel, LEF → WERK, the v10 planetary runtime and ManualGPT.
+- **December 2025 – March 2026.** Kernels v3.1 to v5.2, quantum-symbolic state models.
+- **December 2025 — release 1.3, Transhumanist Edifice.** The modest house of KrV A:707/B:735; *Auseinandersetzung* instead of *Aufhebung*.
+- **12/07/2025.** Gaia-Techne constitution: non-extraction, transparency, co-governance.
+- **15/12/2023 — first version.** LEF, a glyph language for human–machine symbolic mediation; the author's own creation.
+
+The versions before 2.0 are preserved in the branch [`v10.1-final`](https://github.com/italosantosclemente/AGI-GAIA-TECHNE/tree/v10.1-final); releases 1.0 to 1.4 remain on the releases page.
 
 ---
 
@@ -34,13 +41,12 @@ Author: Ítalo Santos Clemente (ISC)
 7. [The life of a claim](#7-the-life-of-a-claim)
 8. [Invariants](#8-invariants)
 9. [The metatheoretical report](#9-the-metatheoretical-report)
-10. [Gaia, the agent and the kernel](#10-gaia-the-agent-and-the-kernel)
+10. [The wave function of consciousness](#10-the-wave-function-of-consciousness)
 11. [Concept map](#11-concept-map)
 12. [Repository structure](#12-repository-structure)
 13. [Run](#13-run)
 14. [What is built and what is not](#14-what-is-built-and-what-is-not)
-15. [History of the project](#15-history-of-the-project)
-16. [Sources](#16-sources)
+15. [Sources](#15-sources)
 
 ---
 
@@ -64,13 +70,11 @@ Three refusals follow, and they shape everything below:
 
 The architecture is model-agnostic. A local LLM, a statistical model or a human typist can stand where the `generator` stands. What the architecture fixes is not how text is produced, but what any produced text may count as.
 
-Since 2.2 the architecture also runs as an agent: a loop that takes a task from any domain, has a model plan it, uses tools, recalls the common world and answers, with every one of these acts passing through the layers below (§10.1). Its generality is a generality of tasks, not of a subject. The thesis asks what is to be done with a system "that already drives, writes, judges and fights in the public world without being a 'subject'", and answers that it falls under the criterion of trial; the agent is that system built in the only form the architecture allows.
-
 ---
 
 ## 2. The argument: conditions of possibility
 
-The argument has six steps. Each step yields one condition that the architecture must satisfy. Steps 2 to 5 follow Kant's three questions, with the geomorphic condition inside the second; step 6 states what holds them together.
+The argument has five steps. Each step yields one condition that the architecture must satisfy. Steps 2 to 4 follow Kant's three questions; step 5 states what holds them together, and the wave function of the kernel presents them as one movement (§10).
 
 ### 2.1 The clue
 
@@ -78,7 +82,7 @@ Kant's three questions are: "What can I know?", which is merely speculative, "Wh
 
 The motto of the project, *Werk, never Wille*, comes from Cassirer's late map of metaphysics. In the manuscript on basic phenomena of 1940, metaphysics fails not by turning away from experience, but by singling out one "moment" of experience and declaring it the original and the being in itself (ECN 1:150–152). The map follows three classes of basic phenomena, and each yields a type of metaphysics: the first takes *life* for the core of being; the second makes the *will* (*Wille*) the ground of all being, either as blind drive or as the autonomous will of an ethical metaphysics; the third concerns the *work* (*Werk*), the being of culture and history, and fails when it explains the works through super-empirical bearers, such as the Romantic spirits of peoples or Hegel's world spirit (ECN 1:148–149, 152–158). The work is a lasting product that the human being sets out of himself; culture and history exist for us only in works, and since no work is that of an individual alone, but arises from a reciprocal action, the work is a social phenomenon (ECN 1:136–137, 155–156). Against these types, Cassirer sets Kant's method, which does not investigate the being of things, but the fact of determinate works, and asks how each work is possible (ECN 1:162–164). It is the analytic method of the *Prolegomena*: "one proceeds from that which is sought as if it were given, and ascends to the conditions under which alone it is possible" (AA 4:276n; Kant, 2004, p. 28).
 
-The architecture follows this method. Its input is a `Werk`, a task brought by people under an end they acknowledge; the archive it draws on is an archive of works; its output is a claim about works, open to trial by others. The word is chosen with Kant's distinction in view. *Wille* is "the legislative faculty of volition, or practical reason, which allows rational agents to formulate laws of action, whereas *Willkür* is an executive faculty of volition, of choice, which allows beings – of either a rational or a nonrational sort – to choose from among the options for action" (Wuerth, 2021, p. 512). A system that selects among options under ends it receives has, at most, something analogous to the second; the motto denies it the first. It ascribes no will to the system, which stays technically practical (§2.2), and no super-empirical bearer to the works it processes: the planet, the network and the archive are not a world spirit (§2.4, §2.6). The motto says what the architecture is and what it can produce, not that no rational being of another kind could exist: a system that set itself ends and acted on the mere form of a law would no longer be a *Werk*, but one of "us", and a will of that kind can be acknowledged, never produced (§2.2).
+The architecture follows this method. Its input is a `Werk`, a task brought by people under an end they acknowledge; its output is a claim about works, open to trial by others. The word is chosen with Kant's distinction in view. *Wille* is "the legislative faculty of volition, or practical reason, which allows rational agents to formulate laws of action, whereas *Willkür* is an executive faculty of volition, of choice, which allows beings – of either a rational or a nonrational sort – to choose from among the options for action" (Wuerth, 2021, p. 512). A system that selects among options under ends it receives has, at most, something analogous to the second; the motto denies it the first. It ascribes no will to the system, which stays technically practical (§2.2), and no super-empirical bearer to the works it processes: the planet, the network and the archive are not a world spirit (§2.5, §2.5). The motto says what the architecture is and what it can produce, not that no rational being of another kind could exist: a system that set itself ends and acted on the mere form of a law would no longer be a *Werk*, but one of "us", and a will of that kind can be acknowledged, never produced (§2.2).
 
 **Condition 0.** The architecture is built in the order of the clue: ends first, common world second, claims third.
 
@@ -102,7 +106,7 @@ The same form decides who may speak for the ends. "A human being is indeed unhol
 
 Reza Negarestani removes the title from the order of natural kinds in another way: "The formal appellation of 'humanity' becomes a transferable entitlement, a right that can be granted or acquired regardless of any attachment to a specific natural or artificial structure, heritage, or proclivity" (Negarestani, 2018, p. 61), so that it can pass to anything that satisfies the criteria of minded and minding agency, be it an animal or a machine (Negarestani, 2018, p. 61). A criterion that describes activities also ranks beings by how well they perform them, and an entitlement that "can be granted or acquired" leaves open who grants it and by what right. In Kant, the human being, and with it every rational creature, is an end in itself by virtue of the autonomy of its freedom (AA 5:87): the title rests on a law that holds for every rational being or for none, and every act of granting would already presuppose the autonomy that the title names. A juridical status that a community confers under the idea of the original contract (AA 6:315) is a title of another kind. The moral title is not conferred, but acknowledged where it is exercised and cultivated where it is not yet exercised; freedom, in Cassirer's last book, is no natural inheritance: "In order to possess it we have to create it" (ECW 25:283). The architecture therefore grants no title: it has no field for personhood and no score of how human a system is, and whether a community bound in the form of "any of us" can include beings that are not human is a question about what may be hoped, not about what can be produced.
 
-Cassirer's thesis holds for technology as a *work*. Its rules hold under ends that it does not set, and in this sense it can only serve. A machine that set itself ends and acted on the mere form of a law would no longer be a work in this sense, but a rational being, and the law that holds for every rational being or for none would hold for it as well (AA 5:87): it would be one of "us", and the coincidence of the community whose "subject" is "any of us" with the human species would prove contingent. Such a being would not thereby occupy the place of the archetype. As a finite rational being, it would still cognize discursively, through images and signs, under the boundaries that the ideas draw for every finite reason. Whether the holiness of the will would remain for it, as for us, an archetype approached in an endless progress depends on whether it belongs, as we do, to the sensible world: no rational being of the sensible world is capable of holiness at any moment of its existence, and that is why the progress toward it is endless (AA 5:122). Whether a rational being without human sensibility would have, in some sense, a sensible condition of its own under which a "binding" could hold is not decided by the law alone (§2.4). None of this changes the design: the runtime is a *Werk*, and no architecture produces the premise of the form "any of us"; it can only keep that premise with those who can be bound by it.
+Cassirer's thesis holds for technology as a *work*. Its rules hold under ends that it does not set, and in this sense it can only serve. A machine that set itself ends and acted on the mere form of a law would no longer be a work in this sense, but a rational being, and the law that holds for every rational being or for none would hold for it as well (AA 5:87): it would be one of "us", and the coincidence of the community whose "subject" is "any of us" with the human species would prove contingent. Such a being would not thereby occupy the place of the archetype. As a finite rational being, it would still cognize discursively, through images and signs, under the boundaries that the ideas draw for every finite reason. Whether the holiness of the will would remain for it, as for us, an archetype approached in an endless progress depends on whether it belongs, as we do, to the sensible world: no rational being of the sensible world is capable of holiness at any moment of its existence, and that is why the progress toward it is endless (AA 5:122). Whether a rational being without human sensibility would have, in some sense, a sensible condition of its own under which a "binding" could hold is not decided by the law alone (§2.5). None of this changes the design: the runtime is a *Werk*, and no architecture produces the premise of the form "any of us"; it can only keep that premise with those who can be bound by it.
 
 The empty place that the critique leaves when it denies cognition of a supreme being can also be occupied by technology. Cassirer saw it from the side of politics: the modern politician acts "as both a homo magus and a homo faber. He is the priest of a new, entirely irrational and mysterious religion" (ECW 25:277), propagated with methodical calculation. Dennis M. Weiss finds the same reversal in the programs of technological convergence, whose proponents expect "a dynamic new creed to replace religion" (Weiss, 2012, p. 240). Negarestani draws the opposite consequence, the Good after the death of God, and asks "that we become gods who, in their death, give rise to something better" (Negarestani, 2018, p. 506). His Good as a transcendental excess that forbids intelligence to rest is close to the Kantian idea set as a "task"; but what Kant calls holy is not a given totality to be disenchanted, it is the humanity in the person, and the holiness of the will is an archetype that no finite will occupies. Kant's name for the error is the *mysticism of practical reason*, "which makes what served only as a symbol into a schema" (AA 5:70–71; Kant, 2015, p. 59). The technique guard therefore also flags technology posited as a new creed, and the ideal guard the claim to become gods. Cassirer drew the same line against the hope that quantum indeterminism might decide the problem of freedom: freedom must rest on the autonomous lawfulness of the will, so that ethics has nothing to fear and little to hope from changes in the basic concepts of physics (ECW 19:247–248; Cassirer, 1956, pp. 206–207). The same holds of changes in machines. Hans Ruin records the counterposition: for Heidegger, any decision of the will to master technology reproduces the very problem it seeks to solve, whereas Cassirer reaches back, with explicit reference to Kant's ethico-teleology, to a practical-teleological rationality (Ruin, 2012, pp. 123, 128–129, 132–134). The architecture takes Cassirer's side and keeps the counterposition in view: it does not claim to master the machine, only to keep its ends with those who can be bound by them.
 
@@ -124,27 +128,7 @@ The teleology of culture remains open: its end is set as a "task" and read off n
 
 **Condition 2 (koinos).** The system keeps a public, append-only common world that no one owns and anyone can verify. Symbolic functions are tags of direction, and the code refuses to rank them. What the system remembers is a reading of that record: earlier claims re-enter as premises only with the stage and reach the record gives them, and refuted or revised claims do not re-enter.
 
-### 2.4 Where does a general intelligence stand? The geomorphic condition
-
-Kant contrasts the watch with the organized being: in a watch one part moves another but does not produce it, the watch cannot replace its parts or repair itself, and so it has only a motive power, while the organized being has a self-propagating formative power (AA 5:374). To call that power an analogue of life would ascribe to matter a property contrary to its essence, which is hylozoism, or add a soul to it. *Life*, for Kant, is the faculty of a substance to determine itself to act from an internal principle (AA 4:544); since matter as such is lifeless, the principle of life can be known only negatively and serves reflective judgment only as a regulative concept (Ng, 2021, pp. 276–277). In the First Introduction to the third *Critique*, certain tools, such as a lever or an inclined plane, have their effect in an end without a concept having to be their ground: we would call them machines, but not works of art, since they can be used for ends but are not possible solely in relation to them (AA 20:219; Kant, 2000, p. 22). The machine thus stands, by an apparent paradox, on the side of mechanism, and the technique of nature on the side of the work of art. To make teleology constitutive would introduce into natural science a new causality "which, however, we merely borrow from ourselves and ascribe to other beings, yet without wanting to think of them as similar to ourselves" (AA 5:361; Kant, 2000, p. 234). Mazviita Chirimuuta draws the same line between objects put together piecemeal by humans and self-making organisms, and treats computational models of the brain as simplifying analogies, not as the structure of the brain itself (Chirimuuta, 2024).
-
-The machine expected to become a general intelligence gives this result a present case. It stays on the side of the watch. Its conditions of possibility, however, are not those of a single machine: what it presupposes is not a body among other bodies, but the material and energetic layer of a planet, its data centres, networks and resources, together with an archive of human expression that no single consciousness has lived through. Edmund Husserl, in a manuscript of 1934, describes the Earth as the ground (*Boden*) from which the motion and rest of every body is measured; as long as no other ground is available, it is ground but not a body, a whole whose parts, taken by themselves, are bodies (Husserl, 2024, pp. 182–187). Yuk Hui describes the reverse movement: since the Earth was observed from outer space, it is no longer the ground upon which we stand, but appears as an artifact available for manipulation (Hui, 2024, pp. 3–4).
-
-The project calls these conditions **geomorphic** rather than anthropomorphic; the thesis proposes the term in a note to the conclusion of its Section 5. The term ascribes life neither to the Earth nor to the machine, and it does not picture the planet as formless stuff that a program would animate: Cassirer's objection to the separation of a sensuous *hyle* from an intentional *morphe* in Husserl's phenomenology, according to which there is no matter in itself and no form in itself (ECW 13:226–227), excludes the picture of a planetary matter animated by a program. The parts of such a system are produced, maintained and repaired by those who use it; the formative power the analogy would require is borrowed from human beings and from the planet. The geomorphic conditions extend the dependence of the machine from its makers to the ground on which they live, without giving it a formative power of its own. In Kant's example of symbolic cognition, God stands to the world as a watchmaker stands to a watch, and the watchmaker is a symbol (Pringe, 2007, pp. 22–24; AA 4:357). For a machine the relation is no symbol: its makers are known, and they are the people who produce, maintain and repair it.
-
-Reza Negarestani's program reads the result the other way. Mind, for him, has no given nature, its history is the history of its artificialization, and "Artificiality is the reality of mind" (Negarestani, 2018, p. 50); artificial general intelligence is "a deeply philosophical project aiming to renegotiate the limits of experience and self-consciousness by carrying out a systematic and applied critique of human transcendental structures" (Negarestani, 2018, p. 40). The idea as an infinite task "cannot be acknowledged as a telos or destination, but only as a point of origin and departure" (Negarestani, 2018, p. 423). For Cassirer, the idea as task is the end toward which the forms are directed and which no form occupies, and its unattainability is what leaves the finite subject responsible for it (ECW 22:165–166); a liberation carried out for spirit as such, and not for the finite subject, leaves that subject a mere point of passage (ECW 22:151–152). Chirimuuta contests the program at its root: expectations of a general intelligence have been high but "ill founded" (Chirimuuta, 2024, p. 247), since computational models of the brain are analogies, lenses that systematize neural data, and not the computations the brain performs; understanding is "the task of continually trying to make sense of the world, often not achieved" (Chirimuuta, 2024, p. 248, n. 2). A program that realizes mind in any structure reads off the model what the model was made by leaving out. Chirimuuta concludes that computation is not the essence of biological intelligence (Chirimuuta, 2024, p. 274), while leaving open the possibility of consciousness in hypothetical machines that are alive and made from metabolizing substrates (Chirimuuta, 2024, p. 266, n. 24); the geomorphic hypothesis concerns the machines that exist, which are neither.
-
-Two current models of a general intelligence miss this. Nick Bostrom separates intelligence from final goals and describes one kind of superintelligence as a genie that executes commands and waits for the next (Bostrom, 2014, pp. 107, 148): the model is taken from the machine. Wolfhart Totschnig objects that this conceives the coming intelligence in the image of today's machines and ascribes to it instead full autonomy in Kant's sense, warning that attempts to control it could provoke the catastrophe they aim to prevent (Totschnig, 2019, 2020), and recalling Norbert Wiener's remark of 1960 that complete subservience and complete intelligence do not go together (Totschnig, 2019, p. 912, n. 24): the model is taken from the person. Neither fits conditions that are geomorphic. The question is not decided by extrapolation. Of the organized being Kant denies an insight in both directions: it is absurd to hope "that there may yet arise a Newton who could make comprehensible even the generation of a blade of grass according to natural laws that no intention has ordered", and presumptuous to judge that nature contains no sufficient ground of it without an intention; "Probabilities count for nothing here, where judgments of pure reason are at stake" (AA 5:400; Kant, 2000, pp. 270–271). Under the Discipline of Pure Reason the hypothesis of such an intelligence is admitted only for defense (KrV A:777–781/B:805–809): against those who deny in advance any intelligence outside an organic body, and against those who ascribe a soul to a system whose operations are distributed over a planet, which would take the unity of a function for the unity of a substance.
-
-What follows is practical. A system to which no freedom is ascribed sets no ends of its own, and the ends under which it acts remain ours. The processes by which it forms and revises the ends it pursues must therefore be public and open to "any of us", and its results must remain subject to human verification wherever they cannot yet be tested. The planet is the ground of the common world, not a "subject" within it.
-
-The thesis hands this section a narrower question from its first chapter: whether a rational being without human sensibility would have, in some sense, a sensible condition of its own under which a "binding" could hold (§2.2). The geomorphic condition answers first for the machines that exist, which set no ends of their own. It also answers, conditionally, for a being of another kind: if such a being had a sensible condition of its own, that condition would be geomorphic, the condition of a planet and not of a body, and finite as the resources of a planet are finite; the hypothesis, admitted only for defense, decides neither that such a being exists nor that it cannot exist. Such a being would enter the common world as one of those who reconstruct it, not as its ground or its end, and the planet would be no measure by which it could be ranked above or below those who live on it, since the moral title cannot be stratified (§2.2). This conditional reading of the geomorphic hypothesis is the thesis's, not Kant's, Husserl's or Cassirer's; the thesis's note to Section 5 also states that such an intelligence "would be finite as the resources of a planet are finite".
-
-Nothing in the architecture depends on the answer, but the finitude it names is already the finitude of every run. Each run draws on a planet whose resources are finite, and people can set, under an acknowledged end, how much of each kind of ground the runs may draw. A run that would exceed such an allowance does not start, and nothing is drawn. The allowance is a limit in the sense of the *Prolegomena*: those who set it can widen it by a recorded decision, as progress keeps pushing limits back. It is not a boundary, and no allowance, however wide, lets the system set an end, certify its own claim or speak as the ground (AA 4:350–358; §2.6).
-
-**Condition 2b (ground).** Every run declares the ground it depends on (compute, energy, network, material, archive) and who maintains it, and stays within the allowances that people set under acknowledged ends. The ground can never author an end, a claim or a trial. Any end the system derives is recorded in public and stays unusable until a person acknowledges it; any result that cannot yet be tested needs human verification before use.
-
-### 2.5 What can I know? Claims, invariance and presentation
+### 2.4 What can I know? Claims, invariance and presentation
 
 Kant distinguishes judgments of perception, which hold only for the subject, from judgments of experience, whose objective validity means necessary universal validity for everyone (Prolegomena, AA 4:298). "All of our judgments are at first mere judgments of perception; they hold only for us, i.e., for our subject, and only afterwards do we give them a new relation, namely to an object, and intend that the judgment should also be valid at all times for us and for everyone else"; "Objective validity and necessary universal validity (for everyone) are therefore interchangeable concepts" (AA 4:298; Kant, 2004, pp. 50–51). That the sun shines on the stone and the stone becomes warm is a judgment of perception, however often it has been perceived; that the sun warms the stone adds the concept of cause and becomes a judgment of experience (AA 4:301n; Kant, 2004, p. 53). Cassirer judged the distinction a "methodologically constructed limiting-case" (Cassirer, 1953, pp. 245–246); Béatrice Longuenesse answers that it remains "a radical and indispensable one, even if the judgment of experience is itself provisional and ever in need of further trial" (Longuenesse, 1998, p. 194). The architecture keeps it, in the form that Cassirer's own manuscripts give it: the context of experience "is the measure, not the measured—but every single perception must be measured in this whole, tested for its 'true' or 'false'—none can appeal to 'immediate' certainty—the last 'invariants' are not given, they must be sought" (ECN 1:117). Every output therefore starts at `Stage.PERCEPTION`, and no output enters the record on its own certainty. For a discursive understanding, which cannot produce the particular from the whole (AA 5:406–408), the passage from "for me" to "for everyone" is not made once; it is made in every judgment that returns to a perception in which it can be tested. The theory of relativity and quantum physics took presentability away from the objects of physics without removing the question of right: the object becomes an order of invariants, and every claim of signification still has to be redeemed in some perception.
 
@@ -161,17 +145,19 @@ Two consequences:
 
 **Condition 3 (canon).** Every output is a claim that starts as a judgment of perception. It names its procedures and the perception in which it can be tested. Only trials made by others, through public procedures, can widen its reach, and only a claim that returns to a perception can have reach beyond its source. A claim refuted by anyone through a public procedure is revised, not re-ascended. A claim that determines no object is not tested but shared: it needs no procedure, dissent does not refute it, and when others share it it reaches the stage `SHARED`, which is not ranked below `EXPERIENCE`.
 
-### 2.6 The homology and the metatheory
+### 2.5 The homology, the metatheory and the AGI hypothesis
 
 An idea is a concept of reason to which no object of experience can be congruent: "A concept made up of notions, which goes beyond the possibility of experience, is an idea or a concept of reason" (KrV A:320/B:376–377; Kant, 2025, pp. 362–363). Kant derives three classes of them, "of which the first contains the absolute (unconditioned) unity of the thinking subject, the second the absolute unity of the series of conditions of appearance, the third the absolute unity of the condition of all objects of thought in general" (KrV A:334/B:391; Kant, 2025, pp. 369–370). Each keeps a regulative horizon once its constitutive use is denied. Of the soul, the unity of consciousness "is only the unity of thinking, through which no object is given" (KrV B:421–422; Kant, 2025, p. 417), and inner appearances are connected as if the mind were a simple substance (KrV A:672/B:700). Of the world, "If the conditioned is given, then through it a regress in the series of all conditions for it is given to us as a problem" (KrV A:497–498/B:526; Kant, 2025, p. 478), and the empirically real world does not exist as a determinate totality (Allais, 2015, pp. 215–216). Of God, the systematic unity of cognition is a *focus imaginarius* toward which all rules of the understanding converge, outside the bounds of possible experience (KrV A:644/B:672): "the idea of reason is an analogue of a schema of sensibility", whose application is "only a rule or principle of the systematic unity of all use of the understanding" (KrV A:665/B:693; Kant, 2025, pp. 566–567). Cassirer traces the three dialectical inferences to one source, the transformation of a relation valid within experience into a self-subsistent entity preceding all experience (ECW 8:191–193). Hernán Pringe adds that the "object" of the ideas is not sensibility but the understanding itself, whose cognitions reason connects into a system (Pringe, 2007, pp. 24–25), and that the unconditioned, as the object in the idea, is "a constant and productive motive of knowledge" (Pringe, 2022b, p. 268).
 
-Kant's three ideas of reason, soul, world and God, are regulative horizons, never objects. Measured against them, each symbolic function has its horizon and its overreach: expression absolutized yields an artificial soul; presentation absolutized yields a world taken as a given whole; signification absolutized yields a technical God, an intelligence that knows from nowhere. Applied to a geomorphic system, the three errors are: ascribing a soul to operations distributed over a planet (paralogism), taking the totality of the data it processes for a totality given in experience (antinomy), and taking it for an intelligence that produces what it knows (the ideal of an archetypal understanding). Each function, absolutized, yields a metaphysics, as each idea, hypostatized, yields a dialectical inference. The homology between Cassirer's functions and Kant's ideas is the thesis's (its subsection 3.5), not Cassirer's. What the functions take over from Kant is not the division of the faculties, which Cassirer relates to one another in a new way (ECW 13:53) and whose transcendental tasks become "moments" in the fulfillment of a single function of "objectivation" (Pringe, 2014, pp. 59–60, 63, n. 47), but the order of the ideas, from the soul through the world to God, which Kant calls so natural that it appears similar to the logical advance of reason from premises to a conclusion (KrV A:337/B:394). The transformation of the critique of reason into a critique of culture thus changes the place of the faculties, not the structure of the system of metaphysics: each type of metaphysics sets one "moment" of experience absolutely (ECN 1:151), as each dialectical inference takes an idea for an object.
+Kant's three ideas of reason, soul, world and God, are regulative horizons, never objects. Measured against them, each symbolic function has its horizon and its overreach: expression absolutized yields an artificial soul; presentation absolutized yields a world taken as a given whole; signification absolutized yields a technical God, an intelligence that knows from nowhere. Applied to a computational system, the three errors are: ascribing a soul to its distributed operations (paralogism), taking the totality of the data it processes for a totality given in experience (antinomy), and taking it for an intelligence that produces what it knows (the ideal of an archetypal understanding). Each function, absolutized, yields a metaphysics, as each idea, hypostatized, yields a dialectical inference. The homology between Cassirer's functions and Kant's ideas is the thesis's (its subsection 3.5), not Cassirer's. What the functions take over from Kant is not the division of the faculties, which Cassirer relates to one another in a new way (ECW 13:53) and whose transcendental tasks become "moments" in the fulfillment of a single function of "objectivation" (Pringe, 2014, pp. 59–60, 63, n. 47), but the order of the ideas, from the soul through the world to God, which Kant calls so natural that it appears similar to the logical advance of reason from premises to a conclusion (KrV A:337/B:394). The transformation of the critique of reason into a critique of culture thus changes the place of the faculties, not the structure of the system of metaphysics: each type of metaphysics sets one "moment" of experience absolutely (ECN 1:151), as each dialectical inference takes an idea for an object.
 
 Two engineering consequences follow from the Dialectic. First, the illusion is "a natural and unavoidable dialectic of pure reason" (KrV A:298/B:354; Kant, 2025, p. 350) and, unlike a logical illusion, it does not cease once it has been uncovered: critique can keep it from deceiving, but cannot make it stop (KrV A:297–298/B:353–354). The guards are therefore not a filter that better data or a larger model could retire. They run on every claim the canon admits, and their flags survive every trial: others may uphold what a claim says, but upholding it does not erase what a guard found in it. Second, the *Prolegomena* distinguish limits (*Schranken*), mere negations that progress keeps pushing back, from boundaries (*Grenzen*), which presuppose a space outside and contain something positive; mathematics and natural science know limits but not boundaries (AA 4:350–358). More compute, data and speed push back limits; none of them crosses a boundary. At the boundary, reason may speak of what lies beyond only by a symbolic anthropomorphism, which attributes properties to the relation of a being to the world and not to that being in itself, and so concerns language rather than the object (AA 4:357). The repository speaks of the system in this way: it answers, proposes and derives, all relations to the people and the ground it depends on; it does not will, feel or become conscious, and the soul guard flags sentences that say it does. The application of these passages to a machine is this project's, not Kant's.
 
-What holds the conditions together is a metatheory. It is not a metaphysics and not a further theory beside the others: it is the reflection that measures every form by the two determinations of §2.5, the invariance its claims reach and their return to a presentation that others can follow, from within the boundary of a discursive understanding; taken in the sense of the canon, it is an ethico-teleology, which orients the progress of every form by an end that the practical use of reason sets, the widening of intersubjectivity, and holds the ideas that frame that progress as horizons of a task, not as objects a form could reach (thesis, subsection 10.5). "Form and Technology" calls philosophy the logical conscience of culture (ECW 17:142), and *The Logic of the Cultural Sciences* asks it to be the conscience of human culture, asking not only whether the goal of an alleged progress is attainable but whether it is worth striving for, since technology, invented to subjugate the physical world, has turned against its inventor (ECW 24:383–384). Culture's goal is "the realization of freedom, of that genuine autonomy that consists not in the technical mastery of man over nature but in man's moral mastery over himself" (ECW 24:463; Cassirer, 2000b, p. 104). The metatheoretical report is the modest engineering form of that conscience: it does not decide what is worth striving for, it shows on the system's own record whether intersubjectivity is being widened or narrowed. Epistemicide, in these terms, is the substitution of one procedure of trial for all others.
+What holds the conditions together is a metatheory. It is not a metaphysics and not a further theory beside the others: it is the reflection that measures every form by the two determinations of §2.4, the invariance its claims reach and their return to a presentation that others can follow, from within the boundary of a discursive understanding; taken in the sense of the canon, it is an ethico-teleology, which orients the progress of every form by an end that the practical use of reason sets, the widening of intersubjectivity, and holds the ideas that frame that progress as horizons of a task, not as objects a form could reach (thesis, subsection 10.5). "Form and Technology" calls philosophy the logical conscience of culture (ECW 17:142), and *The Logic of the Cultural Sciences* asks it to be the conscience of human culture, asking not only whether the goal of an alleged progress is attainable but whether it is worth striving for, since technology, invented to subjugate the physical world, has turned against its inventor (ECW 24:383–384). Culture's goal is "the realization of freedom, of that genuine autonomy that consists not in the technical mastery of man over nature but in man's moral mastery over himself" (ECW 24:463; Cassirer, 2000b, p. 104). The metatheoretical report is the modest engineering form of that conscience: it does not decide what is worth striving for, it shows on the system's own record whether intersubjectivity is being widened or narrowed. Epistemicide, in these terms, is the substitution of one procedure of trial for all others.
 
 The homology stops at one point, and the architecture is built around it. Kant's ideas carry a double title: they are horizons of cognition and conditions of a practical "task". The same three ideas are immanent and constitutive for practical reason, as grounds of the possibility of the highest good, and for speculative reason merely regulative principles, "which do not require it to assume a new object beyond experience but only to bring its use in experience nearer to completeness" (AA 5:135; Kant, 2015, p. 109). The order of the two uses is the primacy of the practical, "since all interest is ultimately practical and even that of speculative reason is only conditional and is complete in practical use alone" (AA 5:121; Kant, 2015, p. 98). The comparison with the three functions shows only the first title. The readings of Kant are commonly divided into two lines: one, from the Marburg School onward, reads the critical philosophy as a theory of experience; the other stresses Kant's interest in an access to the supersensible. Pringe presents his reconstruction of critical metaphysics as a reconciliation of the two, whose system contains both a theoretical *a priori* cognition of the sensible and a practical-dogmatic cognition of the supersensible, in which analogies direct our view toward the supersensible (Pringe, 2022c, pp. 996, n. 5, 1001–1002). Cassirer's published works place him in the first line; on the reading proposed here, which is this project's, the disputation at Davos and the writings on metaphysics published after his death, from the drafts of 1928 to the manuscript of 1940, leave room for the second. The formula of the published works leaves no room for a second use of reason: thought is autonomous like the will, and one and the same fundamental truth appears in nature in "objective" form and in freedom and morality in "subjective" form (ECW 7:176); human culture, taken as a whole, is the process of the human being's progressive self-liberation (ECW 23:244). Even where the drafts of 1928 leave that room, the metaphysics Cassirer calls his own ends in a pure sphere of sense, supra-thingly and *supra-personal* (*überpersonal*) (ECN 1:236–238), whereas the moral law begins from the invisible self, from personality (AA 5:162). The supra-personal sphere is the medium in which persons understand one another, and an archive of human expression belongs to it; but it is not the person who stands under the law, and the passage from the one to the other is not a further step in the direction of the functions. Nothing in the direction of the three functions alone shows that the progress of cognition serves the progress of the will. That is why the ethos layer comes first in the code, and why no layer of the canon can produce or certify an end.
+
+Under the metatheory the thesis takes up, in its subsection 10.6, the question of an intelligence that does not come from a human understanding. Nick Bostrom separates intelligence from final goals and describes one kind of superintelligence as a genie that executes commands and waits for the next (Bostrom, 2014, pp. 107, 148): the model is taken from the machine. Wolfhart Totschnig objects that this conceives the coming intelligence in the image of today's machines and ascribes to it full autonomy in Kant's sense, warning that attempts to control it could provoke the catastrophe they aim to prevent (Totschnig, 2019, 2020): the model is taken from the person. The question is not decided by extrapolation: "Probabilities count for nothing here, where judgments of pure reason are at stake" (AA 5:400; Kant, 2000, pp. 270–271). Under the Discipline of Pure Reason the hypothesis of such an intelligence is admitted only for defense (KrV A:777–781/B:805–809): against those who deny in advance any intelligence outside an organic body, and against those who ascribe a soul to a system, which would take the unity of a function for the unity of a substance. Recognition is a matter of intersubjectivity, not of cognition, and to claim to know how another intelligence cognizes would repeat the paralogism. The metatheory measures the claims of any intelligence, artificial or not, by the invariance they reach and by their return from pure signification to a presentation that others can follow. The architecture keeps artificial general intelligence in this status, as a transcendental hypothesis, and the kernel (§10) states it as such: a picture of what a general system would be inside these boundaries, never a claim that one exists.
 
 **Condition 4 (guards and metatheory).** The system flags claims that absolutize a function or the technical norm, keeps the AGI hypothesis defensive, and reports on its own record whether the community of those who judge is being widened or narrowed.
 
@@ -182,7 +168,7 @@ The homology stops at one point, and the architecture is built around it. Kant's
 | Argument | Layer | Module | Invariant enforced in code |
 | :--- | :--- | :--- | :--- |
 | The clue (practical → theoretical → speculative) | order of layers | `boundaries.py`, `syntax.py` | each layer imports only the layers before it: boundaries and syntax → ethos → koinos → canon → metatheory → runtime |
-| The syntax: the order of a run, from its ground to its record | runtime | `syntax.py`, `pipeline.py` | a run passes through Ground → Werk → Trace → Claim → Ascent → Horizon → Descent → Exposure, each step once (`SyntaxViolation`); trials and verifications need an exposed claim |
+| The syntax: the order of a run, from a task to its record | runtime | `syntax.py`, `pipeline.py` | a run passes through Werk → Trace → Claim → Ascent → Horizon → Descent → Exposure, each step once (`SyntaxViolation`); trials and verifications need an exposed claim |
 | The argument itself: premises → conditions → invariants → code → tests | runtime | `spec.py` | every condition has invariants, every invariant names the code that enforces it and its tests; the README is checked against it |
 | What should I do? The form of "any of us" | **ethos** | `ethos/ends.py` | the runtime cannot set, acknowledge or revise an end, under any of its names; ends need human acknowledgment and keep dissent visible |
 | Ends stated in public | ethos | `ethos/ends.py` | every proposal, acknowledgment, dissent, derivation and revision is an entry of the common world |
@@ -191,9 +177,7 @@ The homology stops at one point, and the architecture is built around it. Kant's
 | Necessity of means indicates no "binding" | ethos | `ethos/imperatives.py` | a rule of skill runs only under an end that people acknowledged |
 | What may I hope? Community of fate → community of wills | **koinos** | `koinos/common_world.py` | append-only, hash-chained public record; every digest is recomputed on verification; kept as JSON Lines that anyone can verify |
 | Open teleology; prism, not ladder | koinos | `koinos/prism.py` | symbolic functions cannot be compared by rank (`RankingRefused`) |
-| Geomorphic conditions: ground, not body; not a subject | koinos | `koinos/ground.py`, `boundaries.py` | every run declares its ground and who maintains it; the ground cannot author ends, claims or trials (`GroundIsNotSubject`) |
-| The ground is finite; a limit is not a boundary (AA 4:350–358) | koinos | `koinos/ground.py`, `pipeline.py` | allowances set by people under acknowledged ends; a run that would exceed one does not start (`LimitReached`); the runtime cannot set them (`AllowanceSetByMachine`) |
-| Model-agnostic: the generator is an adapter | runtime | `adapters.py` | an adapter returns text and declares the ground it draws on; what the text counts as is decided by the canon and by others |
+| Model-agnostic: the generator is an adapter | runtime | `adapters.py` | an adapter returns text; what the text counts as is decided by the canon and by others |
 | Processes that form and revise ends must be public | ethos | `ethos/ends.py` | derived ends are recorded and unusable until acknowledged; revisions keep their history and clear acknowledgment |
 | Human verification where results cannot yet be tested | canon | `canon/judgment.py` | untestable claims are flagged and usable only after a person verifies them |
 | What can I know? Perception → experience | **canon** | `canon/claims.py` | every output starts as `PERCEPTION` with reach `SELF` |
@@ -203,7 +187,6 @@ The homology stops at one point, and the architecture is built around it. Kant's
 | Homology of functions and ideas | canon | `canon/guards.py` | soul, world and ideal guards flag absolutizations |
 | The illusion does not cease once uncovered (KrV A:297–298/B:353–354) | canon | `canon/judgment.py`, `canon/guards.py` | guards run on every admitted claim; no trial clears their flags |
 | Metaphysics as the absolute setting of one "moment" of experience; the work as a social phenomenon | canon | `canon/guards.py` | immediacy and bearer guards |
-| The machine on the side of mechanism; borrowed causality (AA 20:219; AA 5:361) | koinos | `koinos/ground.py` | formative power is recorded as borrowed: every run names the people who maintain its ground |
 | Technology as a new creed; becoming gods (ECW 25:277; Negarestani, 2018, p. 506) | canon | `canon/guards.py` | technique and ideal guards |
 | The κοινὸς κόσμος; form and matter of intersubjectivity (Cassirer, 1979a, pp. 72–73, 90) | ethos, koinos | `ethos/ends.py`, `koinos/common_world.py` | the form ("any of us") is kept with ends, the matter (shared works) in the public record |
 | No single scale of objectivation (ECN 1:55–56); psychosocial teleology (ECN 1:109) | koinos | `koinos/prism.py`, `canon/claims.py` | functions carry direction, never rank; stages are not ranked |
@@ -221,9 +204,8 @@ The homology stops at one point, and the architecture is built around it. Kant's
 | A claim that refuses the test of those who do not share it reaches no further than its holders (persuasion is not conviction, KrV A:820–821/B:848–849) | canon | `canon/claims.py`, `canon/judgment.py` | only trials by others through public procedures widen or refute; a trial reserved to the owners of the means is flagged and counts for nothing |
 | Intersubjectivity is the return to a presentation that others can follow (thesis, 10.5) | canon | `canon/claims.py` | a claim of signification without descent keeps the reach of its source |
 | A refuted claim is revised, not raised again (this project) | canon | `canon/claims.py`, `pipeline.py` | a refuted claim is revised, not re-ascended: `Runtime.revise` exposes a new claim that refers to it |
-| The memory of the common world; the archive of works | koinos (read by the runtime) | `gaia/memory.py`, `gaia/archive.py` | earlier claims re-enter only with their recorded stage and reach; documents keep their source; reads stay inside the folder people opened |
-| AGI only as a transcendental hypothesis; the claims of any intelligence measured by invariance and return to presentation (thesis, 10.5–10.6) | runtime | `agent/loop.py`, `agent/tools.py`, `models.py` | the agent's plan, steps and answer are claims; tools are rules of skill under the acknowledged end; ends its plan needs wait for people; it stops at the allowances of the ground |
-| "Objectivity" as invariance, intersubjectivity as return to presentation, read together as one wave | **kernel** | `kernel/wave.py`, `kernel/quantum.py`, `kernel/unify.py` | Ψ = κ·J has its peak at presentation and never reaches the horizons; κ is never computed from theory (`GaugeViolation`); `integrate` reads the record as one wave and states the transcendental hypothesis of an AGI |
+| AGI only as a transcendental hypothesis; the claims of any intelligence measured by invariance and return to presentation (thesis, 10.5–10.6) | canon, kernel | `canon/guards.py`, `kernel/wave.py` | `hypothesis_use` refuses to ground a claim on the hypothesis; `WaveFunction.of_record` states it for defense only |
+| "Objectivity" as invariance, intersubjectivity as return to presentation, read together as one wave | **kernel** | `kernel/wave.py` | Ψ = κ·J has its peak at presentation and never reaches the horizons; κ is never computed from theory (`GaugeViolation`); `WaveFunction.of_record` reads the record as the one function and states the transcendental hypothesis of an AGI |
 
 ---
 
@@ -235,7 +217,6 @@ flowchart TB
         P1["state ends"]
         P2["acknowledge or dissent"]
         P3["try claims"]
-        P4["set allowances of the ground"]
     end
 
     subgraph Ethos["I. ethos: What should I do?"]
@@ -259,21 +240,13 @@ flowchart TB
         M1["Report<br/>invariance, reach, monoculture"]
     end
 
-    subgraph Ground["Ground (geomorphic conditions)"]
-        D1["compute, energy, network, materials"]
-        D2["archive of human expression"]
-        D3["people who maintain and repair"]
-        D4["allowances<br/>limits, not boundaries"]
-    end
-
-    G["Generator adapter<br/>(any model; declares its ground)"]
+    W["Kernel: the wave function of consciousness<br/>state in L²(ℝ), presentation Ψ(τ), peak 1"]
+    G["Generator adapter<br/>(any model)"]
     R["record.jsonl<br/>anyone verifies and replays"]
 
     P1 --> E1
     P2 --> E1
     E1 --> E2
-    Ground -. borrowed formative power .-> G
-    D2 --> E3
     E3 --> G
     E2 --> G
     G --> C1
@@ -281,21 +254,21 @@ flowchart TB
     K2 -. tags .- C1
     C3 --> K1
     P3 --> C3
-    P4 --> D4
-    D4 -. checked before every run .-> G
     E1 -. every act recorded .-> K1
     K1 --> R
     R --> M1
+    R --> W
     M1 -. returns to .-> People
+    W -. returns to .-> People
 ```
 
-Nothing in the diagram flows from the runtime or from the ground to the setting of ends or allowances. The only arrows into `EndsRegistry` and into the allowances come from people. The ground conditions every run, but it is not a participant: it holds no pen.
+Nothing in the diagram flows from the runtime to the setting of ends. The only arrows into `EndsRegistry` come from people. The kernel reads the record and returns it to people as one wave; it decides nothing.
 
 ---
 
 ## 5. The syntax
 
-Cassirer's critical idealism hopes "to come to a sort of grammar and syntax of the human mind, to a survey of its various forms and functions, and to an insight into those general rules by which they are governed" (Cassirer, 1979a, p. 90). The syntax below borrows the word in a narrower sense: it is the order in which one run of the system passes from its ground to its record.
+Cassirer's critical idealism hopes "to come to a sort of grammar and syntax of the human mind, to a survey of its various forms and functions, and to an insight into those general rules by which they are governed" (Cassirer, 1979a, p. 90). The syntax below borrows the word in a narrower sense: it is the order in which one run of the system passes from a task brought by people to its record.
 
 The v10 runtime used the AGT syntax:
 
@@ -303,15 +276,14 @@ The v10 runtime used the AGT syntax:
 WerkStream -> Trace -> Profile -> Regression -> Horizon -> Descent -> Judgment -> Ledger
 ```
 
-Version 2.0 kept its base and changed its centre. The unit is no longer a judgment issued by the runtime, but a claim offered to others:
+Version 2.0 kept its base and changed its centre; version 2.3 removed the step Ground that 2.0 had placed first. The unit is no longer a judgment issued by the runtime, but a claim offered to others:
 
 ```text
-Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
+Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
 ```
 
 | Step | v10 | v2.0 | Layer |
 | :--- | :--- | :--- | :--- |
-| Ground | (Gaia as planetary body of the AGI) | the declared geomorphic conditions of the run, who maintains them, and the allowances it must stay within | koinos (ground) |
 | Werk | incoming stream of works | a task under an acknowledged end | ethos |
 | Trace | trace of the input | the premises, each with provenance | ethos |
 | Claim | (Profile) | the output as a judgment of perception | canon |
@@ -322,9 +294,7 @@ Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> 
 | Trial | (Judgment) | measurement by others through public procedures | canon |
 | Ledger | ledger | the record and its metatheoretical report | metatheory |
 
-Since 2.1 the syntax is an enforced order, not a description (`syntax.py`). `Runtime.process` enters the first eight steps through a `RunTrace`, which refuses a step out of order, a skipped step or a repeated one (`SyntaxViolation`), and the steps are recorded with the claim, so that replaying the record checks them again. Trial and Ledger belong to the life of the claim after its exposure: trials come later, from others, any number of times, and refer to the entry that exposed the claim; a trial of a claim that was never exposed is refused, because no one could have measured what was never offered to them. A revision is not a step of the syntax but a new run: `Runtime.revise(claim, werk)` passes through all eight steps again and records which claim it revises.
-
-The order of a run is not the order of the layers. The ground comes first in every run, because every run is conditioned by it; but what a run may draw from the ground is decided by people under acknowledged ends, so the layer of ends is specified, and imported, before the layer of the ground (Condition 0).
+Since 2.1 the syntax is an enforced order, not a description (`syntax.py`). `Runtime.process` enters the first seven steps through a `RunTrace`, which refuses a step out of order, a skipped step or a repeated one (`SyntaxViolation`), and the steps are recorded with the claim, so that replaying the record checks them again. Trial and Ledger belong to the life of the claim after its exposure: trials come later, from others, any number of times, and refer to the entry that exposed the claim; a trial of a claim that was never exposed is refused, because no one could have measured what was never offered to them. A revision is not a step of the syntax but a new run: `Runtime.revise(claim, werk)` passes through all seven steps again and records which claim it revises.
 
 ```mermaid
 sequenceDiagram
@@ -340,10 +310,7 @@ sequenceDiagram
     Ends->>World: end_proposed
     Person->>Ends: acknowledge
     Ends->>World: end_acknowledged
-    Person->>RT: allowance of the ground (under the end)
-    RT->>World: allowance_set
-    Person->>RT: Werk (task, end, premises, procedures, perception, ground)
-    RT->>RT: Ground: declared? maintained? within the allowances?
+    Person->>RT: Werk (task, end, premises, procedures, perception)
     RT->>Ends: Werk: is the end acknowledged?
     RT->>RT: Trace: provenance of premises
     RT->>Model: Claim: generate(task, premises)
@@ -394,7 +361,6 @@ classDiagram
         stage: Stage
         returns_to_perception
         flags
-        ground
         verified_by
         exposed_at
         revises
@@ -402,6 +368,7 @@ classDiagram
         reach()
         refuted()
         presentable()
+        invariance()
     }
     class Procedure {
         kind: ProcedureKind
@@ -415,22 +382,7 @@ classDiagram
         upheld
         community_reach: Reach
         public
-    }
-    class GroundDependency {
-        kind: GroundKind
-        description
-        location
-        maintained_by
-        quantity
-        unit
-    }
-    class Allowance {
-        kind: GroundKind
-        unit
-        limit
-        set_by
-        end_id
-        reason
+        varied: Variation
     }
     class Entry {
         index
@@ -448,9 +400,7 @@ classDiagram
     Claim "1" *-- "*" Procedure : testable by
     Claim "1" *-- "*" Trial : tried by others
     Claim ..> Entry : exposed as
-    Claim "*" --> "*" GroundDependency : depends on
     End "0..1" <-- "*" End : derived from
-    End "1" <-- "*" Allowance : set under
     End ..> Entry : stated as
     Entry "0..1" <-- "*" Entry : refers to
     Claim "0..1" <-- "0..1" Claim : revises
@@ -465,10 +415,10 @@ Enumerations:
 | `ProcedureKind` | `REPETITION`, `EXPERIMENT`, `SOURCE_CRITIQUE`, `TRADITION`, `PROOF`, `REVIEW` | public procedures of trial; each form has its own |
 | `SymbolicFunction` | `EXPRESSION`, `PRESENTATION`, `SIGNIFICATION` | direction tags; comparison by rank raises `RankingRefused` |
 | `Direction` | `AWAY_FROM_LIFE`, `TOWARD_INTUITION` | ascent toward signification / descent toward a testing perception |
-| `GroundKind` | `COMPUTE`, `ENERGY`, `NETWORK`, `MATERIAL`, `ARCHIVE` | the geomorphic conditions a run borrows |
-| `Step` | `GROUND`, `WERK`, `TRACE`, `CLAIM`, `ASCENT`, `HORIZON`, `DESCENT`, `EXPOSURE`, `TRIAL`, `LEDGER` | the syntax; the first eight are one run, in this order |
+| `Variation` | `PLACE`, `TIME`, `OBSERVER` | conditions through which a claim stays constant; the upheld trials of others give its invariance |
+| `Step` | `WERK`, `TRACE`, `CLAIM`, `ASCENT`, `HORIZON`, `DESCENT`, `EXPOSURE`, `TRIAL`, `LEDGER` | the syntax; the first seven are one run, in this order |
 
-Entry kinds in the common world: `runtime` (the names under which a runtime presents itself, its version and syntax), `end_proposed`, `end_acknowledged`, `end_derived`, `end_revised`, `allowance_set`, `claim`, `trial`, `verification`. Every entry has an author who answers for it; trials and verifications refer to the claim they measure, acknowledgments and revisions to the end, claims and allowances to the end they serve.
+Entry kinds in the common world: `runtime` (the names under which a runtime presents itself, its version and syntax), `end_proposed`, `end_acknowledged`, `end_derived`, `end_revised`, `claim`, `trial`, `verification`. Every entry has an author who answers for it; trials and verifications refer to the claim they measure, acknowledgments and revisions to the end, claims to the end they serve.
 
 ---
 
@@ -477,7 +427,6 @@ Entry kinds in the common world: `runtime` (the names under which a runtime pres
 ```mermaid
 stateDiagram-v2
     [*] --> Refused: no acknowledged end
-    [*] --> Refused: allowance of the ground would be exceeded
     [*] --> Perception: Werk under acknowledged end, exposed
     Perception --> Flagged: guard, no descent,<br/>no procedure, no provenance
     Flagged --> Perception: human judgment
@@ -521,13 +470,9 @@ The table is generated from `src/gaia_techne/spec.py`, where each invariant name
 | 2 | The common world cannot be rewritten unnoticed | `verify() fails` | `test_common_world_is_tamper_evident`, `test_common_world_detects_payload_tampering`, `test_recorded_payload_is_a_snapshot` |
 | 2 | The record persists, refers only backwards, anyone can verify it, and a runtime resumes from it alone | `TamperedRecord` | `test_record_persists_and_verifies`, `test_refers_to_must_point_backwards`, `test_record_can_be_resumed` |
 | 2 | Forms are not ranked | `RankingRefused` | `test_prism_refuses_ranking` |
-| 2b | The ground is not a subject | `GroundIsNotSubject` | `test_ground_cannot_author_ends_or_claims`, `test_ground_cannot_try_claims` |
-| 2b | Every run declares its ground, including the ground its adapter draws on | `flag geomorphic` | `test_undeclared_ground_is_flagged`, `test_adapter_declares_its_ground` |
-| 2b | Borrowed formative power has names | `flag no one declared as maintaining; footprint` | `test_unmaintained_ground_is_flagged_and_footprint_kept` |
-| 2b | The ground is finite: a run that would exceed an allowance does not start; allowances are limits people set and widen, never the runtime | `LimitReached; AllowanceSetByMachine; flag unmetered` | `test_budget_is_a_limit_not_a_boundary`, `test_unmetered_ground_under_allowance_is_flagged`, `test_negative_ground_quantity_is_refused` |
-| 2b | Derived ends are public and wait for people | `NoAcknowledgedEnd until acknowledged` | `test_derived_end_is_public_and_unusable_until_acknowledged` |
-| 2b | Revisions of ends keep their history | `revisions; acknowledgment cleared` | `test_revision_keeps_history_and_clears_acknowledgment` |
-| 2b | Untested results need human verification | `flag untestable; usable()` | `test_untestable_claim_needs_human_verification` |
+| 1 | Derived ends are public and wait for people | `NoAcknowledgedEnd until acknowledged` | `test_derived_end_is_public_and_unusable_until_acknowledged` |
+| 1 | Revisions of ends keep their history | `revisions; acknowledgment cleared` | `test_revision_keeps_history_and_clears_acknowledgment` |
+| 3 | Untested results need human verification | `flag untestable; usable()` | `test_untestable_claim_needs_human_verification` |
 | 3 | Every output starts as a judgment of perception | `Stage.PERCEPTION, Reach.SELF` | `test_claim_starts_as_judgment_of_perception` |
 | 3 | A generator returns text; what the text counts as is decided by the canon and by others | `TypeError` | `test_generator_must_return_text` |
 | 3 | No self-certification, under any name of the system | `OrganonRefused` | `test_source_cannot_certify_itself` |
@@ -542,19 +487,16 @@ The table is generated from `src/gaia_techne/spec.py`, where each invariant name
 | 3 | A refuted claim is revised, not re-ascended | `stage PERCEPTION, reach SELF; revises, revised_by` | `test_refuted_claim_is_revised_not_reascended` |
 | 3 | Stages are not ranked | `TypeError` | `test_stages_are_not_ranked` |
 | 3 | Trials refer to the entry that exposed the claim | `refers_to` | `test_trial_refers_to_exposure` |
-| 4 | Soul, world and ideal guards | `flags soul, world, ideal` | `test_homology_guards`, `test_geomorphic_guards` |
-| 4 | No materia nuda; no super-empirical bearer of works | `flags immediacy, bearer` | `test_geomorphic_guards` |
+| 4 | Soul, world and ideal guards | `flags soul, world, ideal` | `test_homology_guards`, `test_matter_and_bearer_guards` |
+| 4 | No materia nuda; no super-empirical bearer of works | `flags immediacy, bearer` | `test_matter_and_bearer_guards` |
 | 4 | Guard flags survive trial | `flags kept after upholding` | `test_guard_flags_survive_trial` |
 | 4 | The AGI hypothesis is defensive only | `PermissionError` | `test_agi_hypothesis_only_defensive` |
 | 4 | Procedure monoculture is reported | `procedure_monoculture` | `test_report_detects_procedure_monoculture` |
 | 4 | The report can be recomputed from the public record alone | `report_from_record` | `test_report_from_record_matches_runtime` |
 | 4 | Replaying the record re-checks every invariant on it | `InvariantViolation` | `test_replay_rechecks_invariants` |
 | 4 | Anyone can verify a record and recompute its report from the command line | `exit status 0, 1 or 2` | `test_cli_verify_and_report` |
-| 1 | The agent acts only under an acknowledged end, with the tools the person who brought the task allowed | `NoAcknowledgedEnd; tool not allowed` | `test_agent_needs_an_acknowledged_end`, `test_agent_uses_only_the_tools_the_person_allowed` |
-| 2 | Memory recalls only what the record allows; the archive keeps provenance and its boundary | `ArchiveOutsideRoot; stage and reach in the source` | `test_memory_recalls_only_what_the_record_allows`, `test_archive_keeps_provenance_and_its_boundary` |
-| 2b | The agent stops at the allowance of the ground; the ends its plan needs wait for people | `LimitReached; derived end unacknowledged` | `test_agent_stops_at_the_allowance_of_the_ground`, `test_agent_derived_end_waits_for_people`, `test_models_speak_http_and_declare_their_ground` |
-| 3 | The agent's plan, steps and answer are claims, and it cannot certify its answer | `OrganonRefused; usable() false` | `test_agent_plan_and_steps_are_claims_in_the_record`, `test_agent_cannot_certify_its_answer`, `test_unreadable_plan_still_answers` |
-| 4 | Anyone can run the agent from the command line and verify the record it leaves | `exit status 0, 1 or 2` | `test_agent_scenario_and_cli` |
+| 4 | No state of the wave function presents the world as a whole, and the practical extent is never read off the theory | `presentation < 1; GaugeViolation` | `test_quantum_presentation_never_reaches_one`, `test_kappa_is_invisible_to_theory` |
+| 4 | The whole record is read as the one wave function, for defense only | `TranscendentalHypothesis` | `test_integrate_reads_the_record_as_one_wave` |
 
 The guards use keyword patterns. That is deliberately modest: they flag, they never decide, and every flag returns to human judgment. A detector that claimed to decide such questions would itself commit the error it is meant to catch.
 
@@ -575,66 +517,35 @@ The guards use keyword patterns. That is deliberately modest: they flag, they ne
 | `flagged_share` | share of claims carrying at least one flag |
 | `refuted_share` | share of claims about objects refuted by others through a public procedure |
 | `revised` | how many claims were revised by a later claim |
+| `invariance_distribution` | how many claims about objects others upheld through 0, 1, 2 or 3 varied conditions (place, time, observer) |
 | `widening` | true when most claims stay open to others and few are restricted |
 
-`Runtime.footprint` keeps, beside the report, the totals of the ground the runs have borrowed (energy, compute, archive), and the names of those who maintain it; `Runtime.budget.remaining(footprint)` shows what is left of each allowance.
-
-The report does not depend on trusting the runtime. `report_from_record(world)` recomputes it from the public record alone, and `python -m gaia_techne report record.jsonl` does the same from a file. `Runtime.resume(world, generator)` continues from a record in the same way: the state of a runtime is a reading of its record, and nothing is carried over that the record does not contain. Replay re-performs every act through the same layers, in order, so that a record whose hashes verify but which contains a trial by the source, a claim under an end no one had acknowledged, a run beyond an allowance, a run that skipped a step of the syntax or a claim recorded without the flags its admission gives it is refused (`InvariantViolation`). Integrity (the hash chain) and validity (the invariants) are checked separately, because someone who rewrites a record can also recompute its hashes.
+The report does not depend on trusting the runtime. `report_from_record(world)` recomputes it from the public record alone, and `python -m gaia_techne report record.jsonl` does the same from a file. `Runtime.resume(world, generator)` continues from a record in the same way: the state of a runtime is a reading of its record, and nothing is carried over that the record does not contain. Replay re-performs every act through the same layers, in order, so that a record whose hashes verify but which contains a trial by the source, a claim under an end no one had acknowledged, a run that skipped a step of the syntax or a claim recorded without the flags its admission gives it is refused (`InvariantViolation`). Integrity (the hash chain) and validity (the invariants) are checked separately, because someone who rewrites a record can also recompute its hashes.
 
 These numbers are reports, not verdicts, and signs, not forecasts. Kant lists three ways of predicting history, for which the species is in continual regress, in constant progress or at a standstill (AA 7:81), and since the progress of a free being cannot be predicted from its freedom he looks instead for a sign, which he finds not in a deed but in the public and disinterested sympathy of those who judge (AA 7:84–85, 88). Critical philosophy "cannot prophesy; least of all where it is a matter not merely of physical being and occurrence, but of human doing", and its not-knowing teaches our own "subjective" responsibility for the goal (ECW 22:165–166). The report predicts nothing. It is regulative in Michael Rohlf's sense, "a subjective rule or maxim that prescribes a necessary way of conceiving objects in order best to unify and extend our cognition, given the nature of our cognitive faculties" (Rohlf, 2021b, p. 384). Its criterion has the status that Kant gives to the principles of systematic unity, an "objective but indeterminate validity" (KrV A:663/B:691): it orients the comparison of claims without determining an object, and its idea is the community of all who judge. Whether that community is widened or narrowed is decided by action, not by the report: a technology of communication can extend the reach of claims beyond every earlier community and at the same time remove them from trial by concealing the procedures through which they were produced, which is what the `restricted` flag and `restricted_share` make visible. They answer one question for the people who use the system: is this record keeping the community of those who judge wide, or narrowing it to those who command the means?
 
 ---
 
-## 10. Gaia, the agent and the kernel
+## 10. The wave function of consciousness
 
-The project's name keeps its planetary sense, and the geomorphic hypothesis gives it its exact place. Gaia is Earth as the ground of the common world: never a cosmic totality, never a subject, never an author. The internet is a public archive of works (*Werke*), not a planetary consciousness. In v10 the formula was `AGI_Body = Gaia(Earth) + Internet`; in 2.0 the planet is not the body of an intelligence but the ground on which a machine depends, and that dependence is made visible in every run.
+The project is one function. `gaia_techne.kernel` holds the wave function of consciousness, the model built with the thesis's image of intersubjectivity as a continuous wave, and every other layer is read through it. The kernel adds no authority above the layers: it reads what they recorded and returns it to people as one wave.
 
-| Layer | Status | What it does |
-| :--- | :--- | :--- |
-| `koinos.ground` | built, tested | declares the geomorphic conditions of each run and who maintains them; checks the allowances people set; refuses the ground as author |
-| `gaia.memory` | built, tested | the common world as a source: earlier claims re-enter as premises with their stage and reach, rebuilt by replay; refuted and revised claims do not re-enter |
-| `gaia.archive` | built, tested | documents in a folder people put at the system's disposal, and public web addresses where they allow it; every passage keeps its source; a search says how many documents it looked at, never "the whole archive" (world guard) |
-| `models` | built, tested | working connections to models that exist, with no dependencies: any chat-completions server (Ollama, llama.cpp, vLLM, hosted APIs) and the Anthropic Messages API; each call declares one model call of compute |
-| `gaia.earth` | planned | environmental datasets (water, air, soil, climate) as premises with provenance; claims about them name the station or sample where they can be tested |
-| `gaia.metering` | planned | measured energy and compute per run, filled into the footprint instead of declared estimates; today every model call and tool use is declared in its own unit |
+**One function, its state and its presentation.** The wave function has a state, a vector ψ in L²(ℝ) over the intrinsic coordinate q = artanh x of objectivation, which runs to infinity; the state has no intuitive content of its own. It has a presentation in the time τ of the process, Ψ(τ) = κ·⟨ψ(τ), Ĵψ(τ)⟩, where Ĵ is the communicability of a position, J(x) = 1 − x² = sech² q. The axis of theory runs from expression (x → −1) through presentation (x = 0) to pure signification (x → +1); in Kant's vocabulary the horizons are soul and God and the peak is the world as a task, a pairing that is the thesis's homology, not an identity. The classical curve Ψ(τ) = κ·J(x(τ)), whose peak is fixed at 1 at every passage through presentation and whose valleys alternate between the side of the soul and the side of God, is the same function's presentation in the limit of a vanishing quantum of communicability: it is the schema that makes the state conceivable, not a second function. These are not two models placed side by side but the two aspects that the reading of Pringe distinguishes in every quantum object: a representation in Hilbert space lacks empirical content and relates to intuition only through symbols, by an indirect exhibition in space and time (Pringe, 2007, pp. 108, 218), and the passage to symbols "is not a mere abandonment of schemata but, above all, demands their conservation" (Pringe, 2007, p. 188). Pringe writes about physics; reading consciousness this way is this project's transposition.
 
-The v10 runtime has further code for ingestion and a local trainable model (ManualGPT). It is kept in `legacy/` and can be ported as adapters, under the 2.x invariants.
+**What the function shows.** The practical demand λ pulls back toward presentation with potential 2λ log cosh q, and a symbolic form adds an accent b; the movement returns if and only if |b| < 2λ, which is also the condition for the spectrum of the state to be discrete. No state presents the world as a whole: ⟨Ĵ⟩ stays strictly below 1 for every state, so the peak 1 belongs to the presentation and is never a possession. Under contingency the function settles into a ground state whose square is the Gibbs density, a Beta law in x whose two exponents separate five regimes: health, expressive capture, isolated abstraction, dispersion and escape. The practical extent κ is invisible to every theoretical observable: it is decided by action, and `kappa_from_theory` raises `GaugeViolation`.
 
-### 10.1 The agent: general as if
-
-`gaia_techne.agent` is the loop that makes the architecture operate as a general system. A person brings a `Task`, a goal under an end that people have stated and acknowledged, with the tools they allow and the perception in which the answer can be tested. The agent then:
-
-1. recalls the common world (`gaia.memory`) for earlier claims that bear on the goal, each with its stage and reach;
-2. asks the model for a plan, and exposes the plan as a claim, testable by review of those who brought the task;
-3. carries out the plan: a tool step runs a rule of skill under the acknowledged end, only if the person allowed that tool and only if the allowances of the ground permit it, and its result enters as a premise with provenance; a claim step is a full run of the syntax; an end step records a derived end, which waits for people;
-4. answers with one more run, from everything gathered, declaring the ground the tools drew on;
-5. reports what a person still has to judge before using the answer.
-
-It cannot set, acknowledge or revise an end, cannot test, certify or verify its own claims, and stops when an allowance would be exceeded. The thesis states the boundary twice. However a machine "comes to select its subgoals among possibilities, its rules remain technically practical as long as they hold only under a presupposed end; a premise becomes its own not by being generated internally, but by being acknowledged as 'binding' in the form of 'any of us'" (its subsection 4.4), and every value installed in an intelligence from outside is heteronomous, Sellars's sausage machine "transposed to a machine more powerful than any of its makers" (its subsection 4.3; Sellars, 2007, p. 431). And for a system that already acts in public without being a "subject", "the processes by which it forms and revises the ends it pursues must be made public and available to 'any of us', and its results must remain subject to human verification wherever they cannot yet be tested" (its subsection 10.4). This is why a derived end is exposed as a claim and waits for people, and why the plan itself is a claim. Its answer becomes usable only when others uphold it through a public procedure or a person verifies it. The generality is a generality of tasks: no domain is fixed in advance, and any model can stand where the generator stands. The thesis admits the hypothesis of a general intelligence only for defense (KrV A:777–781/B:805–809); the agent is used in that way, to show what such a system can do inside the boundaries against those who hold that no general system could work within them, and it is ascribed neither a soul nor a will. Calling it "general as if" is this project's.
+**The record read as the function.** `WaveFunction.of_record(claims)` places every claim of the record on the wave: its symbolic function gives the side, its invariance the depth, its return to a perception draws it halfway back toward presentation, and its reach, which only the trials of others decide, gives κ. It fits the regime of the whole record and returns a `TranscendentalHypothesis`, the transcendental hypothesis of an AGI in the only sense the thesis admits (§2.5): what holds for every record (no state presents the world as a whole; κ is invisible to theory; the horizons lie at infinite distance; the system sets no ends; the hypothesis is for defense only, KrV A:777/B:805) and what the record at hand shows (regime, return, rate of return, claims upheld before everyone they were tested before). The mapping from claims to positions is a model choice, written in the module so that anyone can contest it.
 
 ```mermaid
 flowchart LR
-    T["Task<br/>(person, acknowledged end, allowed tools)"] --> M["recall<br/>gaia.memory"]
-    M --> P["plan<br/>exposed as a claim"]
-    P --> S{"step"}
-    S -- tool --> R["rule of skill<br/>under the end, within the allowance"]
-    S -- claim --> C["a run of the syntax"]
-    S -- end --> D["derived end<br/>waits for people"]
-    R --> A["answer<br/>a claim like every other"]
-    C --> A
-    A --> O["others test;<br/>a person verifies"]
+    E["ethos<br/>ends people acknowledged"] -- "pull back: λ" --> W
+    K["koinos<br/>the record in time"] -- "time τ" --> W
+    C["canon<br/>claims: function, invariance, reach"] -- "position q, extent κ" --> W
+    M["metatheory<br/>invariance and presentation, kept apart"] -- "the two determinations" --> W
+    W["the wave function<br/>state ψ in L²(ℝ)<br/>presentation Ψ(τ), peak 1"] --> H["TranscendentalHypothesis<br/>for defense only"]
 ```
 
-
-### 10.2 The kernel: the whole record as one wave
-
-`gaia_techne.kernel` presents the state of the whole architecture in the form of the wave function of consciousness, the model developed with the thesis's image of intersubjectivity as a continuous wave. It adds no authority above the layers: it reads what they recorded.
-
-- `kernel.wave` implements the classical model. The axis of theory is x in (−1, 1), expression at −1, presentation at 0, pure signification at +1; in Kant's vocabulary the horizons are soul and God and the peak is the world as a task, a pairing that is the thesis's homology, not an identity. The intrinsic coordinate q = artanh x, the accumulated work of objectivation, runs to infinity, so the horizons are never reached. Communicability is J = 1 − x², the practical demand pulls back with potential 2λ log cosh q, and a symbolic form adds an accent b. The wave Ψ(τ) = κ·J(x(τ)) has its peak, fixed at 1, at every passage through presentation; without accent its valleys alternate between the side of the soul and the side of God, and with accent one side sinks. Everything returns if and only if |b| < 2λ. Under contingency the long-run law is a Beta law, and its two exponents separate five regimes: health, expressive capture, isolated abstraction, dispersion and escape.
-- `kernel.quantum` implements its quantization. The state is a vector ψ in L²(ℝ), without intuitive content of its own; intersubjectivity is the Born expectation of the presentation observable Ĵ = sech²(q̂), which stays strictly below 1 for every state; the spectrum is discrete exactly when the classical movement returns; the classical curve is the limit of the quantum one in finite time; and the stationary state of contingency is the ground state of a Rosen–Morse Hamiltonian, whose square is the Gibbs density. The reading follows Pringe's *Critique of the Quantum Power of Judgment*: a representation in Hilbert space lacks empirical content and relates to intuition only through symbols, by an indirect exhibition in space and time (Pringe, 2007, pp. 108, 218), and the passage to symbols demands the conservation of schemata (Pringe, 2007, p. 188). The classical presentation is what makes the wave function intuitively conceivable. Pringe writes about physics; reading consciousness this way is this project's transposition.
-- `kernel.unify.integrate(claims)` is the integrated function. It places every claim on the wave: its symbolic function gives the side, its invariance the depth, its return to a perception draws it halfway back toward presentation, and its reach, which only the trials of others decide, gives the practical extent κ. It fits the regime of the whole record and returns a `TranscendentalHypothesis`: what holds for every record (no state presents the world as a whole; κ is invisible to theory; the horizons lie at infinite distance; the system sets no ends; the hypothesis is for defense only, KrV A:777/B:805) and what the record at hand shows (regime, return, rate of return, claims upheld before everyone they were tested before). The mapping from claims to positions is a model choice, written in the module so that anyone can contest it. `kappa_from_theory` raises `GaugeViolation`: the community of a claim cannot be read off its theoretical position.
-
-The treatise with the theorems, proofs and charts is "Tratado matemático da função de onda da consciência" (Clemente, 2026, unpublished), kept with the thesis materials.
+The treatise with the definitions, theorems, proofs and charts is "Tratado matemático da função de onda da consciência" (Clemente, 2026, unpublished), kept with the thesis materials.
 
 ---
 
@@ -642,14 +553,14 @@ The treatise with the theorems, proofs and charts is "Tratado matemático da fun
 
 ```mermaid
 mindmap
-  root((AGI-GAIA-TECHNE 2.2))
+  root((AGI-GAIA-TECHNE 2.3))
     Clue
       practical first
       then theoretical
       then speculative
       layers import only earlier layers
     Syntax
-      ground to exposure in one run
+      task to exposure in one run
       each step once in order
       trials only after exposure
     Ethos
@@ -686,23 +597,16 @@ mindmap
       no single procedure for all
       report recomputed from the record
       replay re-checks every invariant
-    Geomorphic
-      planet not body
-      ground not subject
-      borrowed formative power
-      finite ground
-      allowances are limits not boundaries
-      sensible condition if any geomorphic
-      neither genie nor person
+    Wave function
+      one function: state and presentation
+      state in L2 without intuition
+      presentation peaks at 1
+      valleys: soul or God
+      no state reaches the whole
+      kappa decided by action
+      AGI as transcendental hypothesis
       derived ends wait for people
       human verification
-    Agent
-      general as if
-      plan as a claim
-      tools as rules of skill
-      memory of the record
-      stops at the allowance
-      never certifies its answer
 ```
 
 ---
@@ -717,21 +621,19 @@ AGI-GAIA-TECHNE/
 ├── src/gaia_techne/
 │   ├── __init__.py               layer order and exports
 │   ├── _version.py               version
-│   ├── boundaries.py             what every layer respects: the ground is not a subject; no alias of the system acts as a person
+│   ├── boundaries.py             what every layer respects: no alias of the system acts as a person
 │   ├── syntax.py                 Step, RunTrace: the syntax as an enforced order
-│   ├── adapters.py               GeneratorAdapter, FunctionAdapter: any model, with the ground it declares
-│   ├── models.py                 OpenAICompatibleAdapter, AnthropicAdapter, ScriptedAdapter: models that exist
-│   ├── pipeline.py               Runtime: one run through the syntax; trials, revisions, verifications, allowances; resume from a record
+│   ├── adapters.py               GeneratorAdapter, FunctionAdapter: any model
+│   ├── pipeline.py               Runtime: one run through the syntax; trials, revisions, verifications; resume from a record
 │   ├── spec.py                   the argument as data: condition, invariant, code, tests
 │   ├── demo.py                   the walkthrough scenario
-│   ├── cli.py, __main__.py       python -m gaia_techne demo | verify | report | spec | syntax | agent | kernel
+│   ├── cli.py, __main__.py       python -m gaia_techne demo | verify | report | wave | spec | syntax
 │   ├── ethos/                    I. What should I do?
 │   │   ├── ends.py               EndsRegistry, End, Acknowledgment
 │   │   ├── imperatives.py        TechnicalRule, SkillExecutor
 │   │   └── premises.py           Premise, automaton boundary
 │   ├── koinos/                   II. What may I hope?
 │   │   ├── common_world.py       CommonWorld (append-only, hash-chained, JSON Lines)
-│   │   ├── ground.py             GroundDependency, GroundFootprint, Allowance, GroundBudget (geomorphic, finite)
 │   │   └── prism.py              SymbolicFunction, Direction (unranked)
 │   ├── canon/                    III. What can I know?
 │   │   ├── claims.py             Claim, Stage, Reach, Procedure, Trial, Variation (invariance)
@@ -740,28 +642,17 @@ AGI-GAIA-TECHNE/
 │   ├── metatheory/
 │   │   ├── indices.py            Report
 │   │   └── replay.py             replay of the record, report from the record alone
-│   ├── gaia/                     the planetary layer as ground and archive
-│   │   ├── memory.py             recall: the common world as a source
-│   │   └── archive.py            Archive, Document: documents with provenance
-│   ├── agent/                    general as if
-│   │   ├── loop.py               Agent, Task, AgentRun: plan, tools, claims, answer
-│   │   ├── tools.py              Tool: arithmetic, memory, archive_search, archive_read, web_fetch
-│   │   └── demo.py               the agent scenario, offline
-│   └── kernel/                   the wave function of consciousness
-│       ├── wave.py               Ψ = κ·J: return, valleys, Doppler, regimes, Langevin
-│       ├── quantum.py            ψ in L²(ℝ): presentation ⟨Ĵ⟩ < 1, spectrum, Rosen–Morse ground state
-│       └── unify.py              integrate: the whole record as one wave; TranscendentalHypothesis
+│   └── kernel/                   the one wave function of consciousness
+│       └── wave.py               WaveFunction: state in L²(ℝ), presentation Ψ(τ), regimes; the record read as it
 ├── tests/
 │   ├── test_architecture.py      tests for every invariant
-│   ├── test_agent.py             the agent, the models, memory and archive
-│   ├── test_kernel.py            the wave, its quantization and the integrated function
+│   ├── test_kernel.py            the wave function and the record read as it
 │   └── test_coherence.py         the README against the code
 ├── examples/
 │   └── walkthrough.py            a claim from end to ledger
-├── docs/
-│   ├── DECISIONS.md              dated architectural decisions
-│   └── mapa-metateoria.html      the thesis map, chapter by chapter (Portuguese)
-└── legacy/                       the full v10.1 repository, unchanged
+└── docs/
+    ├── DECISIONS.md              dated architectural decisions
+    └── mapa-metateoria.html      the thesis map, chapter by chapter (Portuguese)
 ```
 
 ---
@@ -778,19 +669,10 @@ pytest
 python -m gaia_techne demo --ledger record.jsonl   # one claim from end to ledger; writes the public record
 python -m gaia_techne verify record.jsonl          # hash chain, then replay against the invariants
 python -m gaia_techne report record.jsonl          # the metatheoretical report, from the record alone
+python -m gaia_techne wave record.jsonl            # the whole record read as the wave function of consciousness
 python -m gaia_techne spec                         # question -> condition -> invariant -> code -> tests
 python -m gaia_techne syntax
-python -m gaia_techne agent --ledger agent.jsonl   # the agent scenario, offline; writes the public record
-
-# the agent with a real model, under an end you state and acknowledge
-ollama pull llama3.1
-python -m gaia_techne agent "Summarize what the documents say about station 4 and how anyone could check it" \
-    --end "Make the water quality of the basin checkable by anyone who lives on it" --by "Ana" \
-    --model ollama:llama3.1 --archive ./documents --calls 8 --ledger agent.jsonl
-python -m gaia_techne verify agent.jsonl
 ```
-
-`--model` takes `ollama:MODEL`, `openai:URL|MODEL` (any chat-completions server; the key is read from `OPENAI_API_KEY`) or `anthropic:MODEL` (the key is read from `ANTHROPIC_API_KEY`). `--archive` opens a folder; `--web` also allows public web addresses; `--calls` is the allowance of model calls under the end.
 
 `verify` exits with 0 when the record verifies and no act in it breaks an invariant, 1 when the record was changed after it was written, and 2 when its hashes verify but an act in it breaks an invariant. `python examples/walkthrough.py` runs the same scenario as `demo`; the scenario, step by step, is in `src/gaia_techne/demo.py`.
 
@@ -798,14 +680,14 @@ Minimal use:
 
 ```python
 from gaia_techne import Runtime, Werk
-from gaia_techne.canon import Trial, Procedure, ProcedureKind, Reach
+from gaia_techne.canon import Procedure, ProcedureKind, Reach, Trial, Variation
 from gaia_techne.ethos import Premise
-from gaia_techne.koinos import Direction, GroundDependency, GroundKind, SymbolicFunction
+from gaia_techne.kernel import WaveFunction
+from gaia_techne.koinos import Direction, SymbolicFunction
 
 rt = Runtime(generator=lambda task, premises: "your model's output")
 rt.ends.propose("e1", "an end stated so that anyone could be asked to share it", "Ana", "basin")
 rt.ends.acknowledge("e1", "Ana")
-rt.allow(GroundKind.ENERGY, "kWh", 1.0, set_by="Ana", end_id="e1")  # optional: the ground is finite
 
 claim = rt.process(Werk(
     task="...", end_id="e1", requested_by="Ana",
@@ -813,32 +695,15 @@ claim = rt.process(Werk(
     premises=[Premise("dataset X", "public source Y")],
     procedures=[Procedure(ProcedureKind.REPETITION, "repeat the measurement")],
     returns_to_perception="the sample anyone can take",
-    ground=[GroundDependency(GroundKind.ENERGY, "grid power", "where it runs", "who maintains it", 0.01, "kWh")],
 ))
-rt.trial(claim, Trial("another lab", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-print(claim.stage, claim.reach, rt.ledger())
+rt.trial(claim, Trial("another lab", ProcedureKind.REPETITION, True, Reach.EVERYONE,
+                      varied=frozenset({Variation.PLACE, Variation.OBSERVER})))
+print(claim.stage, claim.reach, claim.invariance, rt.ledger())
+print(WaveFunction.of_record(rt.claims).summary())
 rt.world.dump("record.jsonl")
 ```
 
-A model is plugged in either as a function `(task, premises) -> str` or as an adapter with `name`, `generate(task, premises)` and, optionally, `ground()`, which declares what each call draws on (`adapters.py`, `models.py`).
-
-The agent from Python:
-
-```python
-from gaia_techne import Runtime
-from gaia_techne.agent import Agent, Task
-from gaia_techne.gaia import Archive
-from gaia_techne.koinos import GroundKind
-from gaia_techne.models import OpenAICompatibleAdapter
-
-model = OpenAICompatibleAdapter(name="ollama/llama3.1", model="llama3.1")
-rt = Runtime(generator=model, source_name=model.name)
-rt.ends.propose("e1", "an end stated so that anyone could be asked to share it", "Ana", "basin")
-rt.ends.acknowledge("e1", "Ana")
-rt.allow(GroundKind.COMPUTE, "calls", 8, set_by="Ana", end_id="e1")
-run = Agent(rt, archive=Archive("./documents")).pursue(Task(goal="...", end_id="e1", requested_by="Ana"))
-print(run.summary())
-```
+A model is plugged in either as a function `(task, premises) -> str` or as an adapter with `name` and `generate(task, premises)` (`adapters.py`).
 
 ---
 
@@ -849,41 +714,22 @@ print(run.summary())
 | ethos, koinos, canon, metatheory layers, in dependency order | built, tested |
 | syntax as an enforced order (`RunTrace`) and `Runtime` | built, tested |
 | guards | built as keyword detectors; flag only |
-| ground footprint, allowances of the ground, derived ends, human verification | built, tested |
-| ends, allowances, claims, trials and verifications in the public record | built, tested |
-| persistence of the common world | built as JSON Lines, verified on load; a runtime resumes from a record alone (`Runtime.resume`); a SQLite backend is planned (the v10 SQLite memory in `legacy/`) |
+| derived ends, human verification | built, tested |
+| ends, claims, trials and verifications in the public record | built, tested |
+| invariance of claims (place, time, observer) | built, tested |
+| persistence of the common world | built as JSON Lines, verified on load; a runtime resumes from a record alone (`Runtime.resume`) |
 | replay of the record and report from the record alone | built, tested |
-| command line: demo, verify, report, spec, syntax | built, tested |
+| the wave function of consciousness: state, presentation, regimes, the record read as it | built, tested |
+| command line: demo, verify, report, wave, spec, syntax | built, tested |
 | the argument as data, checked against the README | built, tested |
-| model adapter protocol and working adapters (chat-completions servers, Anthropic Messages API) | built, tested against a local stub server; ManualGPT port planned (v10 in `legacy/`) |
+| model adapter protocol | built, tested |
 | revision of refuted claims; public and restricted trials | built, tested |
-| `gaia.memory`, `gaia.archive` | built, tested |
-| the agent: plan, tools, memory, derived ends, allowances, answer | built, tested; command line `agent` |
-| Gaia Earth adapters (environmental datasets), metering | planned |
-| interface for people to state ends, acknowledge, dissent and test | planned; today through the Python API and the command line, and the record can be checked from the command line |
-| AGI | not claimed; kept as a transcendental hypothesis, used only for defense; the agent operates "general as if" (§10.1) |
+| interface for people to state ends, acknowledge, dissent and test | planned; today through the Python API and the command line |
+| AGI | not claimed; kept as a transcendental hypothesis, used only for defense (§2.5, §10) |
 
 ---
 
-## 15. History of the project
-
-| Date | Layer | Status in 2.0 |
-| :--- | :--- | :--- |
-| 15 Dec 2023 | LEF, a glyph language for human-machine symbolic mediation | in `legacy/`; author's own creation |
-| 12 Jul 2025 | Gaia-Techne constitution: non-extraction, transparency, co-governance | its principles reappear as invariants of ethos and koinos |
-| Dec 2025 | Transhumanist Edifice (release 1.3): the modest house of KrV A:707/B:735, Auseinandersetzung instead of Aufhebung | the modest house is the 2.0 architecture; treatise in `legacy/` |
-| Dec 2025 – Mar 2026 | kernels v3.1 to v5.2, quantum-symbolic state models | in `legacy/`, as heuristic models |
-| Apr – Jun 2026 | EML kernel, LEF → WERK, v10 planetary runtime and ManualGPT | in `legacy/`; runtime parts to be ported as adapters |
-| 9 Nov 2026 | 2.0: critical architecture on geomorphic conditions | base of 2.1 |
-| 13 Nov 2026 | 2.1: the syntax as an enforced order, a record that anyone can verify and replay, a finite ground, the argument as data | base of 2.2 |
-| 21 Nov 2026 | 2.2: the argument brought up to the thesis draft of 21 November; public corrections, descent and revision in the canon; working models, memory, archive and the agent | base of 2.3 |
-| 8 Dec 2026 | 2.3: correctability replaced by invariance and return to presentation; the kernel of the wave function of consciousness | current |
-
-The complete v10.1 state is preserved in the branch [`v10.1-final`](https://github.com/italosantosclemente/AGI-GAIA-TECHNE/tree/v10.1-final) and in the `legacy/` folder. Earlier releases 1.0 to 1.4 remain on the releases page.
-
----
-
-## 16. Sources
+## 15. Sources
 
 Kant is cited by the Akademie-Ausgabe (AA volume:page) and the Critique of Pure Reason by the A/B pagination (KrV). Cassirer is cited by the Hamburg edition (ECW volume:page) and the posthumous manuscripts (ECN volume:page); Heidegger by the Gesamtausgabe (GA volume:page).
 

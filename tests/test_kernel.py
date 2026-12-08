@@ -4,7 +4,7 @@ import pytest
 
 from gaia_techne.canon import Claim, Procedure, ProcedureKind, Reach, Trial, Variation
 from gaia_techne.kernel import GaugeViolation, Regime, integrate, kappa_from_theory, regime, returns
-from gaia_techne.kernel import quantum as Q
+from gaia_techne.kernel import wave as Q
 from gaia_techne.kernel import wave as W
 from gaia_techne.koinos import Direction, SymbolicFunction
 

@@ -5,7 +5,7 @@ the ones before it (Condition 0):
 
     boundaries, syntax      what every layer respects; the order of a run
     ethos       I.   What should I do?          ends, rules of skill, premises
-    koinos      II.  What may I hope?           common world, ground, prism
+    koinos      II.  What may I hope?           common world, prism
     canon       III. What can I know?           claims, guards, trial
     metatheory       the community of those who judge as the measure; replay of the record
     runtime          adapters, pipeline, spec, command line

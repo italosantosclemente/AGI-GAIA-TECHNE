@@ -1,32 +1,50 @@
-"""The classical wave function of consciousness: Ψ(τ) = κ·J(x(τ)).
+"""The wave function of consciousness: one function, its state and its presentation.
 
-This module implements, without dependencies, the model of the treatise
-"Tratado matemático da função de onda da consciência" (sections 2 to 9). The
-axis of theory is x in (-1, 1): -1 expression, 0 presentation, +1 pure
-signification. In Kant's vocabulary the two horizons are soul and God, and the
-peak is the world as a task (the homology is the thesis's reading, not an
-identity). The intrinsic coordinate q = artanh x is the accumulated work of
-objectivation; it runs to infinity, so the horizons are never reached.
+There is one wave function. Its state is a vector ψ in L²(ℝ, dq), over the
+intrinsic coordinate q = artanh x of objectivation, which runs to infinity; the
+state has no intuitive content of its own. Its presentation is
+Ψ(τ) = κ·⟨ψ(τ), Ĵψ(τ)⟩ with Ĵ = sech²(q̂) = J(x̂), the communicability of a
+position: 1 at presentation, 0 at the horizons. The classical curve
+Ψ(τ) = κ·J(x(τ)), whose peak is fixed at 1 at every passage through
+presentation, is this presentation in the limit ε → 0 (Theorem 11.4 of the
+treatise): it is the schema that makes the state intuitively conceivable, not
+a second function.
 
-- J(x) = 1 - x² = sech² q is the communicability of a position (Theorem 2.8).
-- U_b(q) = 2λ log cosh q - b q: the practical demand λ pulls toward
-  presentation, the accent b of a symbolic form pushes to one side (D2, D3).
-- Ψ = κ·J. The practical extent κ is invisible to every theoretical
-  observable (Theorem 7.1): it is decided by action, and `kappa_from_theory`
-  refuses to compute it.
+The axis of theory is x in (-1, 1): expression at -1, presentation at 0, pure
+signification at +1. In Kant's vocabulary the horizons are soul and God and the
+peak is the world as a task; the pairing is the thesis's homology, not an
+identity. The practical demand λ pulls back with potential 2λ log cosh q, a
+symbolic form adds an accent b, and the practical extent κ is invisible to
+every theoretical observable (Theorem 7.1): it is decided by action, and
+`kappa_from_theory` refuses to compute it.
 
-All of this is a symbolic presentation in Kant's sense (KU §59, AA 5:351-352):
-it presents the rule of a movement by analogy and determines no object.
+Reading (treatise 11.7, after Pringe, 2007): a representation in Hilbert space
+is merely formal and lacks empirical content, and only symbols relate the
+concept of a quantum object to intuition, by an indirect exhibition in space
+and time (pp. 108, 218); the state vector contains the rule by which the
+totality of contextual phenomena is thought without contradiction (pp. 165-166);
+the passage to symbols demands the conservation of schemata (p. 188). Pringe
+writes about physics; reading consciousness as a quantum object is this
+project's transposition. Everything here is a symbolic presentation in Kant's
+sense (KU §59, AA 5:351-352): it presents the rule of a movement by analogy and
+determines no object.
+
+`WaveFunction.of_record(claims)` reads the whole record of the architecture as
+this one function and states the transcendental hypothesis of an AGI, admitted
+for defense only (KrV A:777/B:805; thesis, 10.6).
 """
 
 from __future__ import annotations
 
+import cmath
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Tuple
+from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
+from ..canon.claims import Claim, Reach
+from ..koinos.prism import Direction, SymbolicFunction
 
 class GaugeViolation(ValueError):
     """Raised when the practical extent κ is read off the theoretical movement (Theorem 7.1)."""
@@ -195,3 +213,306 @@ def langevin(Lam: float, beta: float, T: float = 0.5, gamma: float = 1.0, dt: fl
         q += 0.5 * dt * p
         p += 0.5 * dt * force(q, lam, b)
     return out
+
+
+# -- the state in L²(ℝ) ---------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Grid:
+    L: float = 15.0
+    n: int = 1500
+
+    @property
+    def h(self) -> float:
+        return 2 * self.L / (self.n - 1)
+
+    @property
+    def q(self) -> List[float]:
+        return [-self.L + i * self.h for i in range(self.n)]
+
+
+def presentation(psi: Sequence[complex], grid: Grid) -> float:
+    """⟨ψ, Ĵψ⟩: always strictly between 0 and 1 (Proposition 11.2)."""
+    num = sum(abs(a) ** 2 / math.cosh(q) ** 2 for a, q in zip(psi, grid.q))
+    den = sum(abs(a) ** 2 for a in psi)
+    return num / den
+
+
+def _sturm_count(d: List[float], e: float, lam: float) -> int:
+    """Number of eigenvalues below lam of the symmetric tridiagonal matrix (diag d, constant off-diagonal e)."""
+    count, prev = 0, 1.0
+    for i, di in enumerate(d):
+        val = di - lam - (e * e / prev if i else 0.0)
+        if val == 0.0:
+            val = 1e-300
+        if val < 0:
+            count += 1
+        prev = val
+    return count
+
+
+def hamiltonian(V: Callable[[float], float], grid: Grid, eps: float = 1.0) -> Tuple[List[float], float]:
+    """Diagonal and off-diagonal of -(ε²/2)∂² + V by second-order finite differences."""
+    k = eps * eps / (grid.h * grid.h)
+    return [k + V(q) for q in grid.q], -0.5 * k
+
+
+def eigenvalues(V: Callable[[float], float], grid: Grid = Grid(), eps: float = 1.0, k: int = 4,
+                tol: float = 1e-9) -> List[float]:
+    d, e = hamiltonian(V, grid, eps)
+    lo = min(d) - 2 * abs(e)
+    out = []
+    for j in range(k):
+        a, b = lo, max(d) + 2 * abs(e)
+        while b - a > tol:
+            m = 0.5 * (a + b)
+            if _sturm_count(d, e, m) > j:
+                b = m
+            else:
+                a = m
+        out.append(0.5 * (a + b))
+    return out
+
+
+def _thomas(sub, diag, sup, rhs):
+    n = len(diag)
+    c, dd = [0j] * n, [0j] * n
+    c[0] = sup[0] / diag[0]
+    dd[0] = rhs[0] / diag[0]
+    for i in range(1, n):
+        m = diag[i] - sub[i] * c[i - 1]
+        c[i] = sup[i] / m if i < n - 1 else 0
+        dd[i] = (rhs[i] - sub[i] * dd[i - 1]) / m
+    x = [0j] * n
+    x[-1] = dd[-1]
+    for i in range(n - 2, -1, -1):
+        x[i] = dd[i] - c[i] * x[i + 1]
+    return x
+
+
+def ground_state(V: Callable[[float], float], grid: Grid = Grid(), eps: float = 1.0) -> Tuple[float, List[float]]:
+    """Lowest eigenvalue and its normalized eigenvector (inverse iteration with shift)."""
+    E0 = eigenvalues(V, grid, eps, k=1)[0]
+    d, e = hamiltonian(V, grid, eps)
+    shift = E0 - 1e-7
+    n = grid.n
+    v = [1.0] * n
+    for _ in range(6):
+        v = _thomas([e] * n, [x - shift for x in d], [e] * n, v)
+        v = [x.real for x in v]
+        nrm = math.sqrt(sum(x * x for x in v) * grid.h)
+        v = [x / nrm for x in v]
+    if sum(v) < 0:
+        v = [-x for x in v]
+    return E0, v
+
+
+def evolve(psi0: Sequence[complex], V: Callable[[float], float], grid: Grid, eps: float, dt: float, steps: int,
+           every: int = 10) -> List[Tuple[float, float]]:
+    """Crank–Nicolson for iε∂τψ = Ĥψ; returns (τ, ⟨Ĵ⟩) every `every` steps."""
+    d, e = hamiltonian(V, grid, eps)
+    a = 1j * dt / (2 * eps)
+    n = grid.n
+    Ad = [1 + a * x for x in d]
+    Ae = a * e
+    psi = list(psi0)
+    out = [(0.0, presentation(psi, grid))]
+    sub = [Ae] * n
+    for k in range(1, steps + 1):
+        rhs = [(1 - a * d[i]) * psi[i] - a * e * ((psi[i - 1] if i else 0) + (psi[i + 1] if i < n - 1 else 0)) for i in range(n)]
+        psi = _thomas(sub, Ad, sub, rhs)
+        if k % every == 0:
+            out.append((k * dt, presentation(psi, grid)))
+    return out
+
+
+def coherent(q0: float, p0: float, eps: float, grid: Grid, width: float = None) -> List[complex]:
+    s = width if width is not None else math.sqrt(eps / math.sqrt(2.0))
+    raw = [cmath.exp(-((q - q0) ** 2) / (2 * s * s) + 1j * p0 * q / eps) for q in grid.q]
+    nrm = math.sqrt(sum(abs(x) ** 2 for x in raw) * grid.h)
+    return [x / nrm for x in raw]
+
+
+def consciousness_potential(lam: float = 1.0, b: float = 0.0) -> Callable[[float], float]:
+    return lambda q: potential(q, lam, b)
+
+
+def rosen_morse(Lam: float, beta: float) -> Callable[[float], float]:
+    """½(W² - W') with W = Λ tanh q - β, so that Ĥ = -½∂² + this (Theorem 11.5)."""
+    return lambda q: 0.5 * ((Lam * math.tanh(q) - beta) ** 2 - Lam / math.cosh(q) ** 2)
+
+
+def rosen_morse_levels(Lam: float, beta: float) -> List[float]:
+    """Exact bound-state energies: n with Λ - n > √(Λ|β|)."""
+    out, n = [], 0
+    while Lam - n > math.sqrt(Lam * abs(beta)) and Lam - n > 0:
+        m = Lam - n
+        out.append(0.5 * (Lam ** 2 + beta ** 2 - m ** 2 - (Lam * beta) ** 2 / m ** 2))
+        n += 1
+    return out
+
+
+def relaxation_rate(Lam: float, beta: float, T: float = 0.5, gamma: float = 1.0):
+    """Theorem 11.5 (iv): rate (2T/γ)·E₁ at which the overdamped consciousness reaches its common world.
+
+    None when the ground state is the only bound state: the gap is then set by
+    the continuum, not by a second level.
+    """
+    levels = rosen_morse_levels(Lam, beta)
+    if len(levels) < 2:
+        return None
+    return 2 * T / gamma * levels[1]
+
+
+# -- the record read as the one function ---------------------------------------------
+
+Q0 = 0.75
+
+SIDE = {SymbolicFunction.EXPRESSION: -1, SymbolicFunction.PRESENTATION: 0, SymbolicFunction.SIGNIFICATION: 1}
+KAPPA = {Reach.SELF: 1 / 3, Reach.FORM_OF_LIFE: 2 / 3, Reach.EVERYONE: 1.0}
+
+ALWAYS = (
+    "No state attains the presentation of the world as a whole: 0 < ⟨Ĵ⟩ < 1 for every quantum state "
+    "(Proposition 11.2); the peak 1 belongs to the classical presentation.",
+    "The practical extent κ is decided by the trials of others and is invisible to every theoretical observable "
+    "(Theorem 7.1): the system cannot read its community off its own progress.",
+    "The horizons, soul and God, lie at infinite distance (Theorem 2.4): no finite sequence of steps of "
+    "objectivation reaches them, and taking a turning point for a horizon is the paralogism or the ideal.",
+    "The system sets no ends: every claim was produced under an end that people stated and acknowledged (ethos).",
+    "The hypothesis is admitted for defense only (KrV A:777/B:805): it grounds no claim that a general "
+    "intelligence exists, and it answers those who say none could work within these boundaries.",
+)
+
+
+def position(claim: Claim) -> float:
+    """Intrinsic coordinate q of a claim (model choice, see the module docstring)."""
+    side = SIDE[claim.function]
+    q = side * (1 + len(claim.invariance)) * Q0
+    if claim.direction is Direction.TOWARD_INTUITION and claim.returns_to_perception:
+        q *= 0.5
+    return q
+
+
+@dataclass(frozen=True)
+class Sample:
+    tau: int
+    claim_id: str
+    q: float
+    kappa: float
+
+    @property
+    def x(self) -> float:
+        return math.tanh(self.q)
+
+    @property
+    def psi(self) -> float:
+        return self.kappa / math.cosh(self.q) ** 2
+
+    @property
+    def side(self) -> str:
+        return "presentation (world)" if self.q == 0 else ("expression (soul)" if self.q < 0 else "pure signification (God)")
+
+
+@dataclass
+class TranscendentalHypothesis:
+    """The state of the whole system, presented as one wave."""
+
+    samples: List[Sample]
+    Lam: Optional[float] = None
+    beta: Optional[float] = None
+    regime: Optional[Regime] = None
+    always: Tuple[str, ...] = ALWAYS
+    computed: List[str] = field(default_factory=list)
+
+    @property
+    def peak(self) -> float:
+        return max((s.psi for s in self.samples), default=0.0)
+
+    def series(self) -> List[Tuple[int, float, str]]:
+        return [(s.tau, round(s.psi, 4), s.side) for s in self.samples]
+
+    def summary(self) -> str:
+        lines = ["Transcendental hypothesis of an AGI (for defense only)", ""]
+        lines.append(f"claims read: {len(self.samples)}; peak of Ψ: {self.peak:.3f}")
+        if self.regime is not None:
+            lines.append(f"fitted Λ = {self.Lam:.3f}, β = {self.beta:+.3f}: {self.regime.name.lower()} — {self.regime.value}")
+        lines += [f"- {c}" for c in self.computed]
+        lines += ["", "Holds for every record:"] + [f"- {a}" for a in self.always]
+        return "\n".join(lines)
+
+
+def integrate(claims: Iterable[Claim]) -> TranscendentalHypothesis:
+    """The integrated function of the repository: from the recorded claims to one wave and its regime."""
+    cs = list(claims)
+    samples = [
+        Sample(tau=c.exposed_at if c.exposed_at is not None else i, claim_id=c.claim_id, q=position(c), kappa=KAPPA[c.reach])
+        for i, c in enumerate(cs)
+    ]
+    samples.sort(key=lambda s: s.tau)
+    hyp = TranscendentalHypothesis(samples=samples)
+    xs = [s.x for s in samples]
+    if len(xs) >= 2 and len(set(xs)) > 1:
+        Lam, beta = fit(xs)
+        hyp.Lam, hyp.beta, hyp.regime = Lam, beta, regime(Lam, beta)
+        hyp.computed.append(
+            "the record returns to presentation" if returns(Lam, 2 * beta) and hyp.regime is not Regime.ESCAPE
+            else "the record does not return: its accent exceeds the practical demand"
+        )
+        rate = relaxation_rate(Lam, beta)
+        if rate is not None:
+            hyp.computed.append(f"rate of return to the common world, if contingency acted alone: {rate:.3f} (Theorem 11.5)")
+    elif samples:
+        hyp.computed.append("too few distinct positions to fit a regime: the record is still a single moment")
+    widest = [s for s in samples if s.kappa == 1.0]
+    hyp.computed.append(f"claims upheld before everyone they were tested before: {len(widest)} of {len(samples)}")
+    return hyp
+
+
+# -- the one function ---------------------------------------------------------------
+
+
+@dataclass
+class WaveFunction:
+    """One wave function: a state in L²(ℝ) and its presentation in the time of the process.
+
+    `lam` is the practical demand, `b` the accent of a symbolic form, `eps` the
+    quantum of communicability; `kappa` the practical extent, which only action
+    decides (default 1: the peak of the presentation is fixed at 1).
+    """
+
+    lam: float = 1.0
+    b: float = 0.0
+    eps: float = 0.04
+    kappa: float = 1.0
+    grid: Grid = field(default_factory=Grid)
+
+    def potential(self) -> Callable[[float], float]:
+        return consciousness_potential(self.lam, self.b)
+
+    def returns(self) -> bool:
+        return returns(self.lam, self.b)
+
+    def state(self, E: float = 1.0) -> List[complex]:
+        """A coherent state leaving presentation (q = 0) with energy E."""
+        return coherent(0.0, math.sqrt(2 * (E - potential(0.0, self.lam, self.b))), self.eps, self.grid)
+
+    def presentation(self, E: float = 1.0, t_max: float = 6.0, dt: float = 0.01, every: int = 10) -> List[Tuple[float, float]]:
+        """Ψ(τ) = κ·⟨ψ(τ), Ĵψ(τ)⟩: always strictly below κ (Proposition 11.2)."""
+        out = evolve(self.state(E), self.potential(), self.grid, self.eps, dt, int(round(t_max / dt)), every)
+        return [(t, self.kappa * j) for t, j in out]
+
+    def schema(self, E: float = 1.0, t_max: float = 24.0) -> List[Point]:
+        """The presentation in the limit ε → 0: the classical curve, peak κ at every passage through presentation."""
+        return trajectory(E, self.lam, self.b, t_max)
+
+    def spectrum(self, k: int = 4) -> List[float]:
+        return eigenvalues(self.potential(), self.grid, self.eps, k)
+
+    @staticmethod
+    def stationary(Lam: float, beta: float) -> Tuple[float, List[float]]:
+        """Under contingency: the ground state of Rosen–Morse II, whose square is the Gibbs density (Theorem 11.5)."""
+        return ground_state(rosen_morse(Lam, beta))
+
+    @staticmethod
+    def of_record(claims: Iterable[Claim]) -> "TranscendentalHypothesis":
+        return integrate(claims)

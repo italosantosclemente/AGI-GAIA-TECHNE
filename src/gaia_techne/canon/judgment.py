@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from typing import Iterable, List
 
-from ..boundaries import is_machine, refuse_ground_as_subject, require_author
+from ..boundaries import is_machine, require_author
 from ..koinos.prism import Direction, SymbolicFunction
 from . import guards
 from .claims import Claim, Trial, Reach, Stage
@@ -98,7 +98,6 @@ class Canon:
 
     def _not_the_source(self, who: str, claim: Claim, act: str) -> None:
         require_author(who)
-        refuse_ground_as_subject(who)
         if who == claim.source or is_machine(who, self.machine_authors):
             raise OrganonRefused(
                 f"A source cannot {act} its own claim, under its own name or another name of the system: "

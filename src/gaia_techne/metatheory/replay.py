@@ -3,7 +3,7 @@
 The metatheoretical report "shows on the system's own record whether the
 community that can test it is being widened or narrowed" (README, §2.6).
 For that to hold, the record has to be enough: anyone with the file must be
-able to rebuild the ends, claims, trials, verifications and allowances
+able to rebuild the ends, claims, trials and verifications
 from it, recompute the report, and check that no act in it broke an invariant,
 without trusting the runtime that wrote it.
 
@@ -23,13 +23,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Set
 
-from ..boundaries import GroundIsNotSubject, is_machine
 from ..canon.claims import Claim, Procedure, ProcedureKind, Reach, Trial, Variation
 from ..canon.judgment import Canon, OrganonRefused
 from ..ethos.ends import EndProposedByMachine, EndsRegistry
 from ..ethos.imperatives import NoAcknowledgedEnd
 from ..koinos.common_world import CommonWorld, Entry, TamperedRecord
-from ..koinos.ground import Allowance, GroundBudget, GroundDependency, GroundFootprint, GroundKind, LimitReached
 from ..koinos.prism import Direction, SymbolicFunction
 from ..syntax import RUN_STEPS
 from .indices import Report, report
@@ -47,8 +45,6 @@ class Projection:
 
     ends: EndsRegistry
     claims: List[Claim]
-    footprint: GroundFootprint
-    budget: GroundBudget
     machine_authors: Set[str]
     notes: List[Entry]
 
@@ -66,8 +62,6 @@ def replay(world: CommonWorld) -> Projection:
     ends = EndsRegistry()  # no record: replaying writes nothing
     canon = Canon()
     ends.machine_authors = canon.machine_authors = machine  # one set, filled by the runtime entries as they come
-    budget = GroundBudget()
-    footprint = GroundFootprint()
     claims: List[Claim] = []
     exposed: Dict[int, Claim] = {}
     notes: List[Entry] = []
@@ -89,16 +83,8 @@ def replay(world: CommonWorld) -> Projection:
             elif e.kind == "end_revised":
                 _same(e, p["by"])
                 ends.revise(p["end_id"], p["to"], e.author, p.get("reason", ""))
-            elif e.kind == "allowance_set":
-                _same(e, p["set_by"])
-                if is_machine(e.author, machine):
-                    raise EndProposedByMachine("an allowance set by the system itself")
-                end = ends.find(p["end_id"])
-                if end is None or not end.is_acknowledged:
-                    raise NoAcknowledgedEnd(f"allowance under {p['end_id']!r}, which no one had acknowledged")
-                budget.set(Allowance(GroundKind[p["kind"]], p["unit"], p["limit"], e.author, p["end_id"], p.get("reason", "")))
             elif e.kind == "claim":
-                claim = _claim(e, p, ends, budget, footprint, canon)
+                claim = _claim(e, p, ends, canon)
                 if claim.revises is not None:
                     old = next((c for c in claims if c.claim_id == claim.revises), None)
                     if old is None:
@@ -129,13 +115,13 @@ def replay(world: CommonWorld) -> Projection:
                 notes.append(e)
         except InvariantViolation:
             raise
-        except (EndProposedByMachine, OrganonRefused, GroundIsNotSubject, NoAcknowledgedEnd, LimitReached,
+        except (EndProposedByMachine, OrganonRefused, NoAcknowledgedEnd,
                 KeyError, ValueError, TypeError) as exc:
             raise InvariantViolation(f"entry {e.index} ({e.kind} by {e.author}): {exc}") from exc
-    return Projection(ends, claims, footprint, budget, machine, notes)
+    return Projection(ends, claims, machine, notes)
 
 
-def _claim(e: Entry, p: dict, ends: EndsRegistry, budget: GroundBudget, footprint: GroundFootprint, canon: Canon) -> Claim:
+def _claim(e: Entry, p: dict, ends: EndsRegistry, canon: Canon) -> Claim:
     if p["source"] != e.author:
         raise InvariantViolation(f"entry {e.index}: exposed by {e.author!r} but names {p['source']!r} as its source")
     end = ends.find(p["end"])
@@ -143,13 +129,6 @@ def _claim(e: Entry, p: dict, ends: EndsRegistry, budget: GroundBudget, footprin
         raise InvariantViolation(f"entry {e.index}: a claim under {p['end']!r}, which no one had acknowledged")
     if p["syntax"] != RUN_STEP_NAMES:
         raise InvariantViolation(f"entry {e.index}: the run did not pass through the syntax in order: {p['syntax']}")
-    deps = [
-        GroundDependency(GroundKind[d["kind"]], d["description"], d["location"], d["maintained_by"], d["quantity"], d["unit"])
-        for d in p["ground_dependencies"]
-    ]
-    budget.check(footprint, deps)
-    for d in deps:
-        footprint.add(d)
     claim = Claim(
         claim_id=p["claim_id"],
         content=p["content"],
@@ -162,7 +141,6 @@ def _claim(e: Entry, p: dict, ends: EndsRegistry, budget: GroundBudget, footprin
         procedures=[Procedure(ProcedureKind[x["kind"]], x["description"], x["public"], x["restricted_to"]) for x in p["procedures"]],
         returns_to_perception=p["returns_to_perception"],
         flags=list(p["flags"]),
-        ground=list(p["ground"]),
         exposed_at=e.index,
         revises=p.get("revises"),
     )

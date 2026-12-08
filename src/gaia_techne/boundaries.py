@@ -7,15 +7,9 @@ back limits; none of them crosses a boundary. This module holds the boundaries
 that more than one layer has to check, so that no layer depends on a later one
 in order to respect them:
 
-- the ground is not a subject: the planet, the network and the archive cannot
-  state ends, raise claims or test them;
 - the system is not one of those who set ends, acknowledge them or certify
   claims: names that denote the system itself are recognized wherever a
   person is required.
-
-What a run may draw from the ground is a limit, not a boundary, and lives in
-`koinos.ground` (`LimitReached`): people can widen an allowance by a recorded
-decision, but no allowance moves a boundary.
 
 The application of the Prolegomena's distinction to a machine is this
 project's, not Kant's.
@@ -25,27 +19,11 @@ from __future__ import annotations
 
 from typing import Iterable
 
-GROUND_NAMES = frozenset(
-    {"gaia", "earth", "planet", "ground", "terra", "internet", "network", "data centre", "datacenter"}
-)
-
 MACHINE_AUTHORS = frozenset({"runtime", "gaia-techne", "model", "system"})
-
-
-class GroundIsNotSubject(ValueError):
-    """Raised when the ground is treated as an author of ends, claims or trials."""
 
 
 def _norm(name: str) -> str:
     return name.strip().lower()
-
-
-def refuse_ground_as_subject(author: str) -> None:
-    if _norm(author) in GROUND_NAMES:
-        raise GroundIsNotSubject(
-            f"{author!r} is the ground of the common world, not a subject within it: "
-            "it cannot state ends, raise claims or test them."
-        )
 
 
 def is_machine(author: str, extra: Iterable[str] = ()) -> bool:

@@ -1,23 +1,18 @@
 """The syntax of a run, as an enforced order.
 
-    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
+    Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
 
 Cassirer's critical idealism hopes "to come to a sort of grammar and syntax of
 the human mind" (Cassirer, 1979a, p. 90). The word is borrowed here in a
-narrower sense: the order in which one run of the system passes from its
-ground to its record.
+narrower sense: the order in which one run of the system passes from a task
+brought by people to its record.
 
-The first eight steps are one call of `Runtime.process` and must occur in
+The first seven steps are one call of `Runtime.process` and must occur in
 this order, each once. The last two belong to the life of the claim after it
 has been exposed: trials come later, from others, any number of times,
 and the ledger can be read at any moment. A trial of a claim that was
 never exposed is a syntax violation, because no one could have measured what
 was never offered to them.
-
-The order of a run is not the order of the layers. The ground comes first in
-every run, because every run is conditioned by it; but what a run may draw
-from the ground is decided by people under acknowledged ends, so the layer of
-ends is specified before the layer of the ground (Condition 0).
 """
 
 from __future__ import annotations
@@ -28,7 +23,6 @@ from typing import List, Tuple
 
 
 class Step(Enum):
-    GROUND = "the declared geomorphic conditions of the run and who maintains them"
     WERK = "a task under an acknowledged end"
     TRACE = "the premises, each with provenance"
     CLAIM = "the output as a judgment of perception"

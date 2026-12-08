@@ -50,7 +50,7 @@ def test_readme_invariants_match_spec():
 
 def test_readme_syntax_matches_code():
     assert render(SYNTAX) in section(5)
-    assert render(SYNTAX) == "Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger"
+    assert render(SYNTAX) == "Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger"
 
 
 def test_readme_guards_match_code():

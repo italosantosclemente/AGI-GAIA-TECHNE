@@ -28,7 +28,7 @@ Dated record of decisions. The most recent comes first.
 
 **Why.** The repository follows the thesis (README, Thesis map). The kernel turns the image of the thesis, intersubjectivity as a wave whose peak is presentation, into the function that unifies the layers: ends pull back, the common world gives the time, claims give position and extent, the metatheory keeps the two determinations apart.
 
-**Open.** The quotations of the thesis's subsection 10.4 in §10.1 should be checked against the current draft. The mapping from claims to positions in `kernel.unify` is a model choice and can be revised.
+**Open.** The mapping from claims to positions in `kernel.unify` is a model choice and can be revised.
 
 ## 211126 — 2.2: the thesis of 21 November, the canon corrected, the agent
 

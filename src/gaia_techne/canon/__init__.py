@@ -1,12 +1,13 @@
-"""III. What can I know? The layer of claims and their correction."""
+"""III. What can I know? The layer of claims and their trial."""
 
-from .claims import Claim, CorrectionEvent, Procedure, ProcedureKind, Reach, Stage
+from .claims import Claim, Procedure, ProcedureKind, Reach, Stage, Trial, Variation
 from .guards import GUARDS, Flag, Guard, check, hypothesis_use
 from .judgment import Canon, OrganonRefused
 
 __all__ = [
     "Claim",
-    "CorrectionEvent",
+    "Trial",
+    "Variation",
     "Procedure",
     "ProcedureKind",
     "Reach",

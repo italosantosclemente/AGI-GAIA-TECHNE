@@ -3,7 +3,7 @@
 Chapter II ("What may I hope?"). A common world that no one possesses and that
 each participant reconstructs by their own efforts. In engineering terms: an
 append-only, public, attributable record. Nobody, including the operator,
-can rewrite an entry unnoticed; corrections are new entries that point to old
+can rewrite an entry unnoticed; trials are new entries that point to old
 ones. Technology first creates a community of fate among those who work in it;
 the record lets that community see and contest the ends it serves, which is the
 only way it can be hoped to become a community of wills.
@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Union
 
-from ..boundaries import refuse_ground_as_subject, require_author
+from ..boundaries import require_author
 
 GENESIS = "genesis"
 
@@ -105,12 +105,10 @@ class CommonWorld:
     clock: Callable[[], str] = field(default=_utc_now, repr=False)
 
     def join(self, person: str) -> None:
-        refuse_ground_as_subject(person)
         self.participants.add(person)
 
     def record(self, author: str, kind: str, payload: Dict[str, Any], refers_to: Optional[int] = None) -> Entry:
         require_author(author)
-        refuse_ground_as_subject(author)
         if refers_to is not None and not 0 <= refers_to < len(self._entries):
             raise ValueError(f"entry {refers_to} does not exist yet: an entry can refer only to an earlier one")
         index = len(self._entries)

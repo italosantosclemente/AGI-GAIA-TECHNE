@@ -1,14 +1,12 @@
 """The runtime: one run passes through the syntax, step by step.
 
-    Ground -> Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Correction -> Ledger
+    Werk -> Trace -> Claim -> Ascent -> Horizon -> Descent -> Exposure -> Trial -> Ledger
 
 It keeps the base of the v10 AGT syntax (Werk -> Trace -> Profile ->
 Regression -> Horizon -> Descent -> Judgment -> Ledger) and changes its
 centre: the unit is no longer a judgment issued by the runtime, but a claim
-offered to others for correction.
+offered to others for trial.
 
-- Ground: the geomorphic conditions the run depends on, who maintains them,
-  and whether the run stays within the allowances people set (koinos.ground).
 - Werk: a task, always under an acknowledged end (ethos).
 - Trace: the premises used, each with its provenance (ethos.premises).
 - Claim: the output, as a judgment of perception (canon).
@@ -16,11 +14,11 @@ offered to others for correction.
 - Horizon: the guards of the three ideas (canon.guards).
 - Descent: the perception in which the claim can be tested (canon).
 - Exposure: the claim is recorded in the common world (koinos.common_world).
-- Correction: others measure it by public procedures (canon.judgment).
+- Trial: others measure it by public procedures (canon.judgment).
 - Ledger: the record and its metatheoretical report (metatheory).
 
-`Runtime.process` enters the first eight steps through a `RunTrace`, which
-refuses any other order, and records the steps with the claim. Corrections
+`Runtime.process` enters the first seven steps through a `RunTrace`, which
+refuses any other order, and records the steps with the claim. Trials
 and verifications refer to the entry that exposed the claim.
 
 The runtime is, by design, a practical automaton in Sellars's sense: purposes
@@ -39,15 +37,14 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable, List, Optional
 
 from ._version import __version__
-from .adapters import as_adapter, declared_ground
-from .boundaries import is_machine, refuse_ground_as_subject, require_author
-from .canon.claims import Claim, CorrectionEvent, Procedure
+from .adapters import as_adapter
+from .boundaries import is_machine, require_author
+from .canon.claims import Claim, Trial, Procedure
 from .canon.judgment import Canon
-from .ethos.ends import AllowanceSetByMachine, End, EndsRegistry
+from .ethos.ends import End, EndsRegistry
 from .ethos.imperatives import NoAcknowledgedEnd
 from .ethos.premises import Premise, unattributed
 from .koinos.common_world import CommonWorld
-from .koinos.ground import Allowance, GroundBudget, GroundDependency, GroundFootprint, GroundKind
 from .koinos.prism import Direction, SymbolicFunction
 from .metatheory.indices import Report, report
 from .metatheory.replay import replay
@@ -64,19 +61,8 @@ class Werk:
     premises: List[Premise] = field(default_factory=list)
     procedures: List[Procedure] = field(default_factory=list)
     returns_to_perception: Optional[str] = None
-    ground: List[GroundDependency] = field(default_factory=list)
     determines_object: bool = True
 
-
-def _ground_record(d: GroundDependency) -> dict:
-    return {
-        "kind": d.kind.name,
-        "description": d.description,
-        "location": d.location,
-        "maintained_by": d.maintained_by,
-        "quantity": d.quantity,
-        "unit": d.unit,
-    }
 
 
 class Runtime:
@@ -88,8 +74,6 @@ class Runtime:
         self.world = world if world is not None else CommonWorld()
         self.ends = EndsRegistry(record=self.world, machine_authors=self.machine_authors)
         self.canon = Canon(machine_authors=self.machine_authors)
-        self.budget = GroundBudget()
-        self.footprint = GroundFootprint()
         self.claims: List[Claim] = []
         self.world.record(
             author=self.source_name,
@@ -118,8 +102,6 @@ class Runtime:
         rt.ends.machine_authors = names
         rt.canon.machine_authors = names
         rt.claims = projection.claims
-        rt.footprint = projection.footprint
-        rt.budget = projection.budget
         return rt
 
     # -- one run ---------------------------------------------------------------
@@ -128,20 +110,9 @@ class Runtime:
         trace = RunTrace()
         pending: List[str] = []
 
-        # Ground: what the run depends on, who maintains it, and whether it stays within the allowances.
-        trace.enter(Step.GROUND)
-        deps = list(werk.ground) + declared_ground(self.adapter)
-        if not deps:
-            pending.append("geomorphic: the ground this run depends on was not declared")
-        for d in deps:
-            if not d.maintained_by.strip():
-                pending.append(f"geomorphic: no one declared as maintaining {d.kind.name}")
-        pending.extend(self.budget.check(self.footprint, deps))  # LimitReached before anything is drawn
-
         # Werk: no action without an acknowledged end.
         trace.enter(Step.WERK)
         require_author(werk.requested_by)
-        refuse_ground_as_subject(werk.requested_by)
         end = self.ends.find(werk.end_id)
         if end is None or not end.is_acknowledged:
             raise NoAcknowledgedEnd(f"{werk.end_id!r} has not been acknowledged by anyone")
@@ -170,12 +141,9 @@ class Runtime:
             grounds=[f"{p.text} [{p.source or 'no source'}]" for p in werk.premises],
             procedures=list(werk.procedures),
             returns_to_perception=werk.returns_to_perception,
-            ground=[d.describe() for d in deps],
             revises=revises.claim_id if revises is not None else None,
         )
         self.canon.perceive(claim)
-        for d in deps:
-            self.footprint.add(d)
         claim.flags.extend(pending)
 
         # Ascent, Horizon, Descent.
@@ -191,7 +159,7 @@ class Runtime:
         entry = self.world.record(
             author=self.source_name,
             kind="claim",
-            payload=self._claim_record(claim, end, werk, deps, trace),
+            payload=self._claim_record(claim, end, werk, trace),
             refers_to=end.recorded_at,
         )
         claim.exposed_at = entry.index
@@ -203,8 +171,7 @@ class Runtime:
     def revise(self, claim: Claim, werk: Werk) -> Claim:
         """A revision is a new run: the revised claim stays in the record, the new one starts as perception.
 
-        Others measure a claim "and, if it fails, revise it" (thesis, 10.4). The
-        revision is brought by people, like every Werk, and refers to what it revises.
+        The revision is brought by people, like every Werk, and refers to what it revises.
         """
         self._exposed(claim, "a revision")
         if claim.revised_by:
@@ -212,7 +179,7 @@ class Runtime:
         return self.process(werk, revises=claim)
 
     @staticmethod
-    def _claim_record(claim: Claim, end: End, werk: Werk, deps: List[GroundDependency], trace: RunTrace) -> dict:
+    def _claim_record(claim: Claim, end: End, werk: Werk, trace: RunTrace) -> dict:
         return {
             "claim_id": claim.claim_id,
             "content": claim.content,
@@ -230,8 +197,6 @@ class Runtime:
             ],
             "returns_to_perception": claim.returns_to_perception,
             "flags": claim.flags,
-            "ground": claim.ground,
-            "ground_dependencies": [_ground_record(d) for d in deps],
             "syntax": trace.names(),
             "revises": claim.revises,
         }
@@ -245,13 +210,13 @@ class Runtime:
             )
         return claim.exposed_at
 
-    def correct(self, claim: Claim, event: CorrectionEvent) -> Claim:
-        """Correction: only others can widen a claim's reach, and only once it has been exposed."""
-        at = self._exposed(claim, "CORRECTION")
-        self.canon.correct(claim, event)
+    def trial(self, claim: Claim, event: Trial) -> Claim:
+        """Trial: only others can widen a claim's reach, and only once it has been exposed."""
+        at = self._exposed(claim, "TRIAL")
+        self.canon.trial(claim, event)
         self.world.record(
             author=event.by,
-            kind="correction",
+            kind="trial",
             payload={
                 "claim_id": claim.claim_id,
                 "by": event.by,
@@ -260,6 +225,7 @@ class Runtime:
                 "community_reach": event.community_reach.name,
                 "note": event.note,
                 "public": event.public,
+                "varied": sorted(v.name for v in event.varied),
             },
             refers_to=at,
         )
@@ -277,30 +243,11 @@ class Runtime:
         )
         return claim
 
-    # -- ends and allowances -----------------------------------------------------
+    # -- ends -----------------------------------------------------
 
     def propose_derived_end(self, parent_id: str, end_id: str, statement: str) -> End:
         """The system may propose an instrumental end; only people can make it usable."""
         return self.ends.derive(parent_id, end_id, statement, derived_by=self.source_name)
-
-    def allow(self, kind: GroundKind, unit: str, limit: float, set_by: str, end_id: str, reason: str = "") -> Allowance:
-        """People set how much of one kind of ground the runs may draw, under an acknowledged end."""
-        require_author(set_by)
-        refuse_ground_as_subject(set_by)
-        if is_machine(set_by, self.machine_authors):
-            raise AllowanceSetByMachine("The runtime cannot set or widen the allowance of the ground it draws on.")
-        end = self.ends.find(end_id)
-        if end is None or not end.is_acknowledged:
-            raise NoAcknowledgedEnd(f"an allowance is set under an acknowledged end; {end_id!r} is not one")
-        allowance = Allowance(kind, unit, limit, set_by, end_id, reason)
-        self.budget.set(allowance)
-        self.world.record(
-            author=set_by,
-            kind="allowance_set",
-            payload={"kind": kind.name, "unit": unit, "limit": limit, "set_by": set_by, "end_id": end_id, "reason": reason},
-            refers_to=end.recorded_at,
-        )
-        return allowance
 
     # -- ledger ------------------------------------------------------------------
 

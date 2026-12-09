@@ -1,7 +1,0 @@
-name = "PhoenixLEF"
-uuid = ""
-version = "0.1.0"
-
-[deps]
-MetateoriaIntersubjetiva = "..."
-KernelQuanticoSimbolico = "..."

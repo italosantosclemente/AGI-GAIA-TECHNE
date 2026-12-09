@@ -6,11 +6,10 @@ import pytest
 
 from gaia_techne import SYNTAX, Runtime, Step, SyntaxViolation, Werk, __version__
 from gaia_techne.adapters import FunctionAdapter
-from gaia_techne.canon import Canon, Claim, CorrectionEvent, OrganonRefused, Procedure, ProcedureKind, Reach, Stage
+from gaia_techne.canon import Canon, Claim, Trial, OrganonRefused, Procedure, ProcedureKind, Reach, Stage
 from gaia_techne.canon.guards import hypothesis_use
 from gaia_techne.cli import main as cli
 from gaia_techne.ethos import (
-    AllowanceSetByMachine,
     EndProposedByMachine,
     EndsRegistry,
     NoAcknowledgedEnd,
@@ -21,10 +20,6 @@ from gaia_techne.ethos import (
 from gaia_techne.koinos import (
     CommonWorld,
     Direction,
-    GroundDependency,
-    GroundIsNotSubject,
-    GroundKind,
-    LimitReached,
     RankingRefused,
     SymbolicFunction,
     TamperedRecord,
@@ -57,14 +52,13 @@ def werk(**kw):
         premises=[Premise("sensor series 2026", "basin-dataset")],
         procedures=[Procedure(ProcedureKind.REPETITION, "repeat the sampling")],
         returns_to_perception="water sample at station 4",
-        ground=[GroundDependency(GroundKind.COMPUTE, "rented GPU", "Sao Paulo region", "cloud operator staff")],
     )
     base.update(kw)
     return Werk(**base)
 
 
 def test_version():
-    assert __version__ == "2.2.0"
+    assert __version__ == "2.3.0"
 
 
 # 0. The clue: the order of layers and the order of a run
@@ -108,20 +102,19 @@ def test_layers_depend_only_on_earlier_layers():
 
 def test_syntax_is_enforced():
     trace = RunTrace()
-    trace.enter(Step.GROUND)
     with pytest.raises(SyntaxViolation):
         trace.enter(Step.TRACE)  # Werk was skipped
     rt = runtime_with_end()
     c = rt.process(werk())
     recorded = rt.world.entries()[c.exposed_at].payload["syntax"]
-    assert recorded == [s.name for s in RUN_STEPS] == [s.name for s in SYNTAX[:8]]
+    assert recorded == [s.name for s in RUN_STEPS] == [s.name for s in SYNTAX[:7]]
 
 
-def test_correction_requires_exposure():
+def test_trial_requires_exposure():
     rt = runtime_with_end()
     unexposed = Claim("x", "text", "model", "e1", SymbolicFunction.SIGNIFICATION, Direction.AWAY_FROM_LIFE)
     with pytest.raises(SyntaxViolation):
-        rt.correct(unexposed, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+        rt.trial(unexposed, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
 
 
 # I. What should I do?
@@ -225,7 +218,7 @@ def test_recorded_payload_is_a_snapshot():
 def test_record_persists_and_verifies(tmp_path):
     rt = runtime_with_end()
     c = rt.process(werk())
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     path = rt.world.dump(tmp_path / "record.jsonl")
     again = CommonWorld.load(path)
     assert again.verify() and again.head == rt.world.head and len(again) == len(rt.world)
@@ -240,14 +233,11 @@ def test_record_persists_and_verifies(tmp_path):
 
 def test_record_can_be_resumed(tmp_path):
     rt = runtime_with_end()
-    rt.allow(GroundKind.ENERGY, "kWh", 2.0, set_by="ana", end_id="e1")
-    first = rt.process(werk(ground=[energy(1.5)]))
+    first = rt.process(werk())
     path = rt.world.dump(tmp_path / "record.jsonl")
     again = Runtime.resume(CommonWorld.load(path), generator=echo)
-    with pytest.raises(LimitReached):  # the allowance and what was drawn come back from the record
-        again.process(werk(ground=[energy(1.0)]))
-    second = again.process(werk(ground=[energy(0.5)]))
-    again.correct(again.claims[0], CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    second = again.process(werk())
+    again.trial(again.claims[0], Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     assert second.claim_id == "c2" and again.claims[0].claim_id == first.claim_id
     assert again.world.verify() and report_from_record(again.world) == again.ledger()
     with pytest.raises(EndProposedByMachine):
@@ -272,10 +262,10 @@ def test_source_cannot_certify_itself():
     rt = runtime_with_end()
     c = rt.process(werk())
     with pytest.raises(OrganonRefused):
-        rt.correct(c, CorrectionEvent("model", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+        rt.trial(c, Trial("model", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     with pytest.raises(OrganonRefused):  # another name of the system is still the system
-        rt.correct(c, CorrectionEvent("runtime", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    assert c.stage is Stage.PERCEPTION and len(rt.world.find(kind="correction")) == 0
+        rt.trial(c, Trial("runtime", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    assert c.stage is Stage.PERCEPTION and len(rt.world.find(kind="trial")) == 0
 
 
 def test_generator_must_return_text():
@@ -287,26 +277,26 @@ def test_generator_must_return_text():
     assert rt.claims == []
 
 
-def test_correction_refers_to_exposure():
+def test_trial_refers_to_exposure():
     rt = runtime_with_end()
     c = rt.process(werk())
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    correction = rt.world.find(kind="correction")[-1]
-    assert correction.refers_to == c.exposed_at and correction.payload["community_reach"] == "EVERYONE"
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    trial = rt.world.find(kind="trial")[-1]
+    assert trial.refers_to == c.exposed_at and trial.payload["community_reach"] == "EVERYONE"
 
 
-def test_correction_by_others_widens_reach():
+def test_trial_by_others_widens_reach():
     rt = runtime_with_end()
     c = rt.process(werk())
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     assert c.stage is Stage.EXPERIENCE and c.reach is Reach.EVERYONE
 
 
 def test_refutation_returns_claim_to_perception():
     rt = runtime_with_end()
     c = rt.process(werk())
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    rt.correct(c, CorrectionEvent("lab-c", ProcedureKind.EXPERIMENT, False, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-c", ProcedureKind.EXPERIMENT, False, Reach.EVERYONE))
     assert c.stage is Stage.PERCEPTION
 
 
@@ -336,7 +326,7 @@ def test_homology_guards(text, guard):
     assert any(f.startswith(guard) for f in c.flags)
 
 
-def test_guard_flags_survive_correction():
+def test_guard_flags_survive_trial():
     # The transcendental illusion does not cease once uncovered (KrV A:297-298/B:353-354):
     # others may uphold a claim, but upholding does not erase what a guard found in it.
     canon = Canon()
@@ -346,8 +336,8 @@ def test_guard_flags_survive_correction():
     canon.admit(c)
     flagged = [f for f in c.flags if f.startswith("soul")]
     assert flagged
-    canon.correct(c, CorrectionEvent("ana", ProcedureKind.REVIEW, True, Reach.EVERYONE))
-    canon.correct(c, CorrectionEvent("lab-b", ProcedureKind.REVIEW, True, Reach.EVERYONE))
+    canon.trial(c, Trial("ana", ProcedureKind.REVIEW, True, Reach.EVERYONE))
+    canon.trial(c, Trial("lab-b", ProcedureKind.REVIEW, True, Reach.EVERYONE))
     assert [f for f in c.flags if f.startswith("soul")] == flagged
 
 
@@ -366,77 +356,6 @@ def test_report_detects_procedure_monoculture():
     r = report(rt.claims)
     assert r.procedure_monoculture == 1.0
     assert r.widening is True
-
-
-# II. The ground: geomorphic conditions
-
-def test_ground_cannot_author_ends_or_claims():
-    with pytest.raises(GroundIsNotSubject):
-        EndsRegistry().propose("e", "keep the climate stable", "Gaia", "everyone")
-    with pytest.raises(GroundIsNotSubject):
-        CommonWorld().record("planet", "claim", {"x": 1})
-
-
-def test_ground_cannot_correct():
-    rt = runtime_with_end()
-    c = rt.process(werk())
-    with pytest.raises(GroundIsNotSubject):
-        rt.correct(c, CorrectionEvent("earth", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-
-
-def test_undeclared_ground_is_flagged():
-    c = runtime_with_end().process(werk(ground=[]))
-    assert any("ground this run depends on was not declared" in f for f in c.flags)
-
-
-def test_adapter_declares_its_ground():
-    gpu = GroundDependency(GroundKind.COMPUTE, "one GPU-second", "lab server", "lab technicians", 1.0, "GPU-s")
-    rt = Runtime(generator=FunctionAdapter(echo, name="local-model", declared_ground=[gpu]))
-    rt.ends.propose("e1", "an end people state", "ana", "basin")
-    rt.ends.acknowledge("e1", "ana")
-    c = rt.process(werk(ground=[]))
-    assert not any("was not declared" in f for f in c.flags)
-    assert rt.footprint.totals()["COMPUTE:GPU-s"] == 1.0 and c.source == "local-model"
-
-
-def energy(q):
-    return GroundDependency(GroundKind.ENERGY, "grid power", "data centre A", "utility workers", q, "kWh")
-
-
-def test_budget_is_a_limit_not_a_boundary():
-    rt = runtime_with_end()
-    rt.allow(GroundKind.ENERGY, "kWh", 5.0, set_by="ana", end_id="e1", reason="what the panel spares in a day")
-    rt.process(werk(ground=[energy(3.0)]))
-    with pytest.raises(LimitReached):
-        rt.process(werk(ground=[energy(3.0)]))
-    assert len(rt.claims) == 1 and rt.footprint.totals()["ENERGY:kWh"] == 3.0  # nothing drawn by the refused run
-    with pytest.raises(AllowanceSetByMachine):
-        rt.allow(GroundKind.ENERGY, "kWh", 100.0, set_by="model", end_id="e1")
-    rt.allow(GroundKind.ENERGY, "kWh", 10.0, set_by="ana", end_id="e1", reason="a second panel")  # people widen the limit
-    rt.process(werk(ground=[energy(3.0)]))
-    assert rt.budget.remaining(rt.footprint)["ENERGY:kWh"] == 4.0
-    with pytest.raises(EndProposedByMachine):  # no allowance moves a boundary
-        rt.ends.propose("e2", "use what is left", "model", "basin")
-
-
-def test_unmetered_ground_under_allowance_is_flagged():
-    rt = runtime_with_end()
-    rt.allow(GroundKind.ENERGY, "kWh", 5.0, set_by="ana", end_id="e1")
-    c = rt.process(werk(ground=[GroundDependency(GroundKind.ENERGY, "grid power", "data centre A", "utility workers")]))
-    assert any(f.startswith("unmetered:") for f in c.flags)
-
-
-def test_negative_ground_quantity_is_refused():
-    with pytest.raises(ValueError):
-        energy(-1.0)
-
-
-def test_unmaintained_ground_is_flagged_and_footprint_kept():
-    rt = runtime_with_end()
-    dep = GroundDependency(GroundKind.ENERGY, "grid power", "data centre A", "", 3.5, "kWh")
-    c = rt.process(werk(ground=[dep]))
-    assert any("no one declared as maintaining ENERGY" in f for f in c.flags)
-    assert rt.footprint.totals()["ENERGY:kWh"] == 3.5
 
 
 def test_derived_end_is_public_and_unusable_until_acknowledged():
@@ -481,7 +400,7 @@ def test_untestable_claim_needs_human_verification():
         ("The world spirit writes through the network", "bearer"),
     ],
 )
-def test_geomorphic_guards(text, guard):
+def test_matter_and_bearer_guards(text, guard):
     c = Claim("x", text, "model", "e1", SymbolicFunction.PRESENTATION, Direction.TOWARD_INTUITION,
               procedures=[Procedure(ProcedureKind.REVIEW, "read it")])
     Canon().admit(c)
@@ -495,9 +414,9 @@ def test_shared_claim_is_intersubjective_not_objective():
     c = rt.process(werk(function=SymbolicFunction.EXPRESSION, direction=Direction.TOWARD_INTUITION,
                         procedures=[], returns_to_perception=None, determines_object=False))
     assert not any("untestable" in f for f in c.flags)
-    rt.correct(c, CorrectionEvent("bruno", ProcedureKind.REVIEW, True, Reach.FORM_OF_LIFE))
+    rt.trial(c, Trial("bruno", ProcedureKind.REVIEW, True, Reach.FORM_OF_LIFE))
     assert c.stage is Stage.SHARED
-    rt.correct(c, CorrectionEvent("carla", ProcedureKind.REVIEW, False, Reach.FORM_OF_LIFE))
+    rt.trial(c, Trial("carla", ProcedureKind.REVIEW, False, Reach.FORM_OF_LIFE))
     assert c.stage is Stage.SHARED  # dissent does not refute what claims no object
     assert rt.canon.usable(c)
 
@@ -529,7 +448,7 @@ def test_agreement_is_not_counted():
     rt = runtime_with_end()
     c = rt.process(werk())
     for person in ["b", "c", "d", "e", "f"]:
-        rt.correct(c, CorrectionEvent(person, ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE))
+        rt.trial(c, Trial(person, ProcedureKind.REPETITION, True, Reach.FORM_OF_LIFE))
     assert c.reach is Reach.FORM_OF_LIFE
 
 
@@ -537,13 +456,12 @@ def test_agreement_is_not_counted():
 
 def busy_runtime():
     rt = runtime_with_end()
-    rt.allow(GroundKind.ENERGY, "kWh", 10.0, set_by="ana", end_id="e1")
-    a = rt.process(werk(ground=[energy(1.0)]))
-    b = rt.process(werk(procedures=[], ground=[energy(1.0)]))
+    a = rt.process(werk())
+    b = rt.process(werk(procedures=[]))
     s = rt.process(werk(function=SymbolicFunction.EXPRESSION, direction=Direction.TOWARD_INTUITION, procedures=[],
-                        returns_to_perception=None, determines_object=False, ground=[energy(0.5)]))
-    rt.correct(a, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
-    rt.correct(s, CorrectionEvent("bruno", ProcedureKind.REVIEW, True, Reach.FORM_OF_LIFE))
+                        returns_to_perception=None, determines_object=False))
+    rt.trial(a, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(s, Trial("bruno", ProcedureKind.REVIEW, True, Reach.FORM_OF_LIFE))
     rt.verify(b, "ana")
     rt.propose_derived_end("e1", "e1.a", "Prioritize stations near schools")
     return rt
@@ -553,7 +471,6 @@ def test_report_from_record_matches_runtime():
     rt = busy_runtime()
     assert report_from_record(rt.world) == rt.ledger()
     projection = replay(rt.world)
-    assert projection.footprint.totals() == rt.footprint.totals()
     assert [c.stage for c in projection.claims] == [c.stage for c in rt.claims]
     assert projection.claims[1].verified_by == ["ana"]
 
@@ -574,8 +491,8 @@ def test_replay_rechecks_invariants():
     claim_entry = rt.claims[0].exposed_at
     forged = CommonWorld()
     forged._entries = rt.world.entries()
-    template = forged.find(kind="correction")[0]
-    self_certified = type(template)(0, "model", "correction", json.dumps(
+    template = forged.find(kind="trial")[0]
+    self_certified = type(template)(0, "model", "trial", json.dumps(
         {"claim_id": "c1", "by": "model", "procedure": "REPETITION", "upheld": True, "community_reach": "EVERYONE", "note": ""},
         sort_keys=True, separators=(",", ":")), claim_entry, "", template.at, "")
     _rechain(forged, forged.entries() + [self_certified])
@@ -616,18 +533,18 @@ def test_cli_verify_and_report(tmp_path, capsys):
     assert cli(["spec"]) == 0
 
 
-# 2.2: corrections, descent and revision (thesis, 10.4)
+# 2.2: trials, descent and revision (thesis, 10.4)
 
-def test_restricted_correction_widens_nothing():
+def test_restricted_trial_widens_nothing():
     rt = runtime_with_end()
     owned = Procedure(ProcedureKind.EXPERIMENT, "proprietary benchmark", public=False, restricted_to="vendor")
     c = rt.process(werk(procedures=[owned]))
-    rt.correct(c, CorrectionEvent("vendor", ProcedureKind.EXPERIMENT, True, Reach.EVERYONE))
+    rt.trial(c, Trial("vendor", ProcedureKind.EXPERIMENT, True, Reach.EVERYONE))
     assert c.reach is Reach.SELF and c.stage is Stage.PERCEPTION
     d = rt.process(werk())
-    rt.correct(d, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE, public=False))
-    assert d.reach is Reach.SELF and any("restricted correction" in f for f in d.flags)
-    rt.correct(d, CorrectionEvent("lab-c", ProcedureKind.REPETITION, False, Reach.EVERYONE, public=False))
+    rt.trial(d, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE, public=False))
+    assert d.reach is Reach.SELF and any("restricted trial" in f for f in d.flags)
+    rt.trial(d, Trial("lab-c", ProcedureKind.REPETITION, False, Reach.EVERYONE, public=False))
     assert not d.refuted
     assert replay(rt.world).claims[1].reach is Reach.SELF
 
@@ -635,21 +552,21 @@ def test_restricted_correction_widens_nothing():
 def test_reach_needs_descent():
     rt = runtime_with_end()
     c = rt.process(werk(returns_to_perception=None))
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     assert c.reach is Reach.SELF and c.stage is Stage.PERCEPTION
 
 
 def test_refuted_claim_is_revised_not_reascended():
     rt = runtime_with_end()
     c = rt.process(werk())
-    rt.correct(c, CorrectionEvent("lab-b", ProcedureKind.REPETITION, False, Reach.FORM_OF_LIFE))
-    rt.correct(c, CorrectionEvent("lab-c", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(c, Trial("lab-b", ProcedureKind.REPETITION, False, Reach.FORM_OF_LIFE))
+    rt.trial(c, Trial("lab-c", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     assert c.stage is Stage.PERCEPTION and c.reach is Reach.SELF and not rt.canon.usable(c)
     r = rt.revise(c, werk(task="Estimate nitrate levels again, with the failed sample excluded"))
     assert r.stage is Stage.PERCEPTION and r.revises == c.claim_id and c.revised_by == r.claim_id
     with pytest.raises(ValueError):
         rt.revise(c, werk())
-    rt.correct(r, CorrectionEvent("lab-c", ProcedureKind.REPETITION, True, Reach.EVERYONE))
+    rt.trial(r, Trial("lab-c", ProcedureKind.REPETITION, True, Reach.EVERYONE))
     assert r.stage is Stage.EXPERIENCE
     projection = replay(rt.world)
     assert [x.revised_by for x in projection.claims] == [r.claim_id, None]

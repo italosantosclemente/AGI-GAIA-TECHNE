@@ -1,7 +1,0 @@
-networkx>=3.2
-sympy>=1.13
-juliacall>=0.9
-anthropic
-numpy
-aiohttp
-sentence-transformers

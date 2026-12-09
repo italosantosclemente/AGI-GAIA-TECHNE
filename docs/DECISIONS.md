@@ -2,6 +2,34 @@
 
 Dated record of decisions. The most recent comes first.
 
+## 081226 (b) — 2.3: one project; the geomorphic hypothesis, the agent and the legacy leave; one wave function
+
+**What changed in the argument.** At the author's decision, everything the thesis no longer contains leaves the repository. The geomorphic hypothesis left the thesis on 25 November: README §2.4 is removed, and what it said about artificial general intelligence that the thesis keeps (Bostrom, Totschnig, the Discipline of Pure Reason, subsection 10.6) moves into §2.5; the thesis map follows the thesis's own wording, by which the sensible condition of a rational being without human sensibility, if it had one, would not be anthropomorphic. The agent, the working model adapters, the memory and the archive of the planetary layer have no place in the thesis and leave. The project is one: the layers of Kant's three questions, read through one wave function of consciousness.
+
+**What changed in the code.**
+
+- Removed: `koinos/ground.py` (GroundDependency, GroundFootprint, Allowance, GroundBudget, LimitReached), `GroundIsNotSubject` and `refuse_ground_as_subject`, `AllowanceSetByMachine`, `Runtime.allow`, `Claim.ground`, the adapter's `ground()`, the syntax step `GROUND` (a run now has seven steps), ledger entries `allowance_set`; `agent/`, `gaia/`, `models.py`; `legacy/` (preserved in the branch `v10.1-final`). Condition 2b leaves the spec; its two surviving invariants (revisions of ends, human verification) move to conditions 1 and 3.
+- The kernel is one module and one object: `kernel/wave.py`, `WaveFunction`, with the state in L²(ℝ) and its presentation Ψ(τ); the classical curve is `WaveFunction.schema`, the same function's presentation in the limit of a vanishing quantum of communicability, not a second model. `WaveFunction.of_record` reads the record. The command is `python -m gaia_techne wave PATH`.
+- `test_geomorphic_guards` is now `test_matter_and_bearer_guards`.
+- README: one dated list of updates, from the first version (15/12/2023) to this one; §15 History merged into it.
+
+**Why.** The repository follows the thesis and is one project.
+
+## 081226 — 2.3: correctability leaves; invariance, presentation and the kernel
+
+**What changed in the argument.** On 28 November 2026 the thesis dropped "correctability" as the criterion of the degrees of "objectivity": it was an invented concept, too close to Negarestani. The criterion is now Cassirer's invariants of experience, from *Substance and Function* to symbolic pregnance, without evolutionism, and intersubjectivity is the return of a claim to a presentation that others can follow; greater "objectivity" is not greater intersubjectivity, whose maximum is at presentation. Section 10 of the thesis is now "Objectivity", with 10.5 "Metatheory" and 10.6 "Superintelligence and artificial general intelligence", where AGI is admitted only as a transcendental hypothesis. README §2.5, §2.6, the table of §3, the agent (§10.1) and the thesis map follow.
+
+**What changed in the code.**
+
+- `CorrectionEvent` → `Trial`; `Claim.corrections` → `Claim.trials`; `Canon.correct` and `Runtime.correct` → `trial`; the syntax step `CORRECTION` → `TRIAL`; ledger entries of kind `correction` → `trial`. Records written by 2.2 no longer replay under 2.3.
+- `Claim.correctable` → `Claim.presentable` (the claim can be presented to others: at least one public procedure). `Report.correctable_share` → `presentable_share`.
+- New: `Variation` (place, time, observer), `Trial.varied` and `Claim.invariance`, the conditions through which others upheld a claim; `Report.invariance_distribution`. The demo now varies place and observer.
+- New layer `kernel/`: `wave.py` (the classical wave function of consciousness), `quantum.py` (its quantization in L²(ℝ), pure Python) and `unify.py` (`integrate`, which reads the record as one wave and returns a `TranscendentalHypothesis`). `kappa_from_theory` raises `GaugeViolation`. Command: `python -m gaia_techne kernel PATH`. Thirteen new tests in `tests/test_kernel.py`.
+
+**Why.** The repository follows the thesis (README, Thesis map). The kernel turns the image of the thesis, intersubjectivity as a wave whose peak is presentation, into the function that unifies the layers: ends pull back, the common world gives the time, claims give position and extent, the metatheory keeps the two determinations apart.
+
+**Open.** The mapping from claims to positions in `kernel.unify` is a model choice and can be revised.
+
 ## 211126 — 2.2: the thesis of 21 November, the canon corrected, the agent
 
 **Line-by-line check against the thesis (same day).** Kant (2025) page for KrV A:19/B:33 corrected to p. 119; GA 3:292–293 for the common world; the Doppler extension of the prism and the homology of functions and ideas attributed to the thesis (Clemente, 2026, for the first proposal of the image), not to the project; §10.1 grounded in the thesis's 4.3, 4.4 and 10.4; Cassirer (1956) dated 1937 as in the thesis; Clemente (2025, 2026) added to the sources.
